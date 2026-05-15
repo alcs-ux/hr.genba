@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建設採用部｜建設業界専門の採用支援サービス</title>
+<meta name="description" content="月額15万円で、建設会社の外部採用部に。求人作成・Indeed運用・応募者対応・面談設定まで一気通貫。採用担当者を雇うより圧倒的に低コストで、人が集まる仕組みをつくります。応募0件なら全額返金保証。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blueprint:#0a2540;
+  --blueprint-deep:#061a30;
+  --blueprint-mid:#143a5a;
+  --blueprint-line:#1e4d7a;
+  --cyan:#4db6e8;
+  --cyan-glow:#7dd3fc;
+  --paper:#f4ecd8;
+  --paper-light:#faf5e6;
+  --paper-dark:#e8dcc0;
+  --ink:#1a1a1a;
+  --ink-soft:#3a3a3a;
+  --ink-mute:#6b6b6b;
+  --rust:#c45a2c;
+  --rust-bright:#e87642;
+  --warning:#f5b800;
+  --steel:#8b8680;
+  --concrete:#a8a39c;
+  --line:rgba(10,37,64,0.15);
+  --line-strong:rgba(10,37,64,0.35);
+  --grid:rgba(77,182,232,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.8;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:'palt';
+  position:relative;
+}
+/* Paper grain overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:200;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0.08 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  opacity:0.4;mix-blend-mode:multiply;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+.serif{font-family:'Noto Serif JP',serif;}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;}
+.numeric{font-family:'Bebas Neue',sans-serif;letter-spacing:0.01em;}
+
+.container{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;}
+.section{padding:140px 0;position:relative;}
+
+/* ==========================================
+   FRAMED CONTAINER (図面枠)
+   ========================================== */
+.framed{
+  position:relative;
+  border:1px solid var(--line);
+}
+.framed::before,.framed::after,
+.framed > .corner-tl,.framed > .corner-tr,
+.framed > .corner-bl,.framed > .corner-br{
+  content:'';position:absolute;width:20px;height:20px;
+  border:2px solid var(--blueprint);
+}
+.corner-tl{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.corner-tr{top:-2px;right:-2px;border-left:none;border-bottom:none;}
+.corner-bl{bottom:-2px;left:-2px;border-right:none;border-top:none;}
+.corner-br{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+
+/* ==========================================
+   SITE TOP BAR WRAPPER (header + limited bar)
+   ========================================== */
+.site-top-bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--blueprint);
+}
+
+/* ==========================================
+   HEADER (図面タイトルブロック)
+   ========================================== */
+.header{
+  position:relative;
+  background:var(--blueprint);
+  border-bottom:1px solid var(--cyan);
+  box-shadow:0 2px 0 0 var(--blueprint-mid);
+}
+.header-inner{
+  max-width:1280px;margin:0 auto;padding:14px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;
+}
+.header-inner::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:repeating-linear-gradient(90deg, var(--cyan) 0 8px, transparent 8px 16px);
+}
+.logo{
+  color:var(--paper);font-weight:900;font-size:18px;
+  display:flex;align-items:center;gap:14px;
+  letter-spacing:0.04em;
+  font-family:'Noto Serif JP',serif;
+}
+.logo-mark{
+  width:38px;height:38px;
+  border:1.5px solid var(--cyan);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;font-size:14px;
+  color:var(--cyan);
+  background:var(--blueprint-deep);
+  position:relative;
+}
+.logo-mark::before,.logo-mark::after{
+  content:'';position:absolute;width:5px;height:5px;
+  border:1px solid var(--cyan);
+}
+.logo-mark::before{top:-2px;left:-2px;}
+.logo-mark::after{bottom:-2px;right:-2px;}
+.logo-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;color:var(--cyan);
+  letter-spacing:0.2em;display:block;font-weight:500;
+  margin-top:2px;
+}
+.header-cta{
+  background:var(--rust);color:var(--paper-light);
+  padding:11px 24px;font-weight:700;font-size:13px;
+  letter-spacing:0.08em;
+  font-family:'Noto Sans JP',sans-serif;
+  transition:all 0.2s;
+  display:inline-block;
+  position:relative;
+  border:1px solid var(--rust-bright);
+}
+.header-cta::before{
+  content:'';position:absolute;inset:-4px;border:1px solid var(--rust);
+  opacity:0.4;pointer-events:none;
+}
+.header-cta:hover{background:var(--rust-bright);}
+@media(max-width:480px){
+  .header-cta{padding:8px 14px;font-size:11px;letter-spacing:0.02em;}
+}
+
+/* ==========================================
+   LIMITED BAR (警告標識帯)
+   ========================================== */
+.limited-bar{
+  position:relative;
+  background:var(--blueprint-deep);
+  color:#ffffff;
+  padding:11px 0;
+  overflow:hidden;
+  border-top:1px solid rgba(77,182,232,0.5);
+  border-bottom:2px solid var(--cyan);
+  box-shadow:0 4px 16px rgba(0,0,0,0.35);
+}
+.limited-bar::before,.limited-bar::after{
+  content:'';position:absolute;top:0;bottom:0;width:48px;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--warning) 0 10px,
+    var(--blueprint-deep) 10px 20px
+  );
+  z-index:0;
+}
+.limited-bar::before{left:0;border-right:1px solid rgba(77,182,232,0.3);}
+.limited-bar::after{right:0;border-left:1px solid rgba(77,182,232,0.3);}
+.limited-bar-inner{
+  max-width:1240px;margin:0 auto;padding:0 72px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  flex-wrap:wrap;font-size:13px;letter-spacing:0.04em;
+  position:relative;text-align:center;z-index:1;
+  font-family:'Noto Sans JP',sans-serif;font-weight:600;
+  color:#ffffff;
+  text-shadow:0 1px 2px rgba(0,0,0,0.4);
+}
+.limited-bar-icon{
+  width:18px;height:18px;flex-shrink:0;color:var(--warning);
+  animation:blink 1.4s ease-in-out infinite;
+  filter:drop-shadow(0 0 4px rgba(245,184,0,0.6));
+}
+.limited-bar strong{
+  color:var(--warning);font-weight:700;
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.08em;
+  text-shadow:0 1px 3px rgba(0,0,0,0.5);
+}
+.limited-bar-pc{display:inline;}
+.limited-bar-sp{display:none;}
+@media(max-width:768px){
+  .limited-bar{padding:9px 0;}
+  .limited-bar::before,.limited-bar::after{width:20px;}
+  .limited-bar-inner{padding:0 32px;font-size:11px;gap:6px;letter-spacing:0;line-height:1.4;}
+  .limited-bar-icon{width:13px;height:13px;}
+  .limited-bar strong{font-size:11.5px;letter-spacing:0.02em;}
+  .limited-bar-pc{display:none;}
+  .limited-bar-sp{display:inline;}
+}
+
+/* ==========================================
+   HERO (図面メインビュー)
+   ========================================== */
+.hero{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(77,182,232,0.12), transparent 50%),
+    linear-gradient(180deg, var(--blueprint-deep) 0%, var(--blueprint) 100%);
+  color:var(--paper);
+  overflow:hidden;
+  padding:170px 0 100px;
+  display:flex;
+  align-items:center;
+}
+/* Blueprint grid */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.18) 1px, transparent 1px),
+    linear-gradient(rgba(77,182,232,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.06) 1px, transparent 1px);
+  background-size:120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  mask-image:radial-gradient(ellipse at center, black 40%, transparent 90%);
+  -webkit-mask-image:radial-gradient(ellipse at center, black 40%, transparent 90%);
+  opacity:0;
+  animation:gridFadeIn 1.4s ease-out 0.2s forwards;
+}
+
+/* === LASER SCAN OVERLAY === */
+.hero-scan{
+  position:absolute;top:148px;bottom:32px;left:0;
+  width:100%;pointer-events:none;z-index:4;
+  overflow:hidden;
+}
+.hero-scan::before{
+  content:'';position:absolute;top:0;bottom:0;
+  left:0;width:120px;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(125,211,252,0.15) 30%,
+    rgba(125,211,252,0.55) 50%,
+    rgba(125,211,252,0.15) 70%,
+    transparent 100%);
+  box-shadow:0 0 30px rgba(125,211,252,0.4);
+  animation:laserScan 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+  opacity:0;
+}
+.hero-scan::after{
+  content:'';position:absolute;top:0;bottom:0;
+  left:50%;width:1px;
+  background:linear-gradient(180deg, transparent, var(--cyan-glow), transparent);
+  opacity:0;
+  animation:laserScanLoop 8s ease-in-out 3s infinite;
+  box-shadow:0 0 12px var(--cyan-glow);
+}
+@media(max-width:768px){
+  .hero-scan{top:118px;bottom:20px;}
+  .hero-scan::before{width:80px;}
+}
+
+/* Corner brackets - ペンで引かれる */
+.hero-bracket{
+  position:absolute;width:60px;height:60px;
+  z-index:2;pointer-events:none;
+}
+.hero-bracket span{
+  position:absolute;background:var(--cyan);display:block;
+}
+.hero-bracket .br-h{
+  top:0;height:1.5px;width:100%;
+  transform:scaleX(0);
+  animation:drawCorner-h 0.5s cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+.hero-bracket .br-v{
+  left:0;width:1.5px;height:100%;
+  transform:scaleY(0);
+  animation:drawCorner-v 0.5s cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+.hero-bracket-1{top:148px;left:32px;}
+.hero-bracket-1 .br-h{transform-origin:left;animation-delay:0s;}
+.hero-bracket-1 .br-v{transform-origin:top;animation-delay:0.15s;}
+.hero-bracket-2{top:148px;right:32px;}
+.hero-bracket-2 .br-h{transform-origin:right;animation-delay:0.1s;}
+.hero-bracket-2 .br-v{left:auto;right:0;transform-origin:top;animation-delay:0.25s;}
+.hero-bracket-3{bottom:32px;left:32px;}
+.hero-bracket-3 .br-h{top:auto;bottom:0;transform-origin:left;animation-delay:0.2s;}
+.hero-bracket-3 .br-v{transform-origin:bottom;animation-delay:0.35s;}
+.hero-bracket-4{bottom:32px;right:32px;}
+.hero-bracket-4 .br-h{top:auto;bottom:0;transform-origin:right;animation-delay:0.3s;}
+.hero-bracket-4 .br-v{left:auto;right:0;transform-origin:bottom;animation-delay:0.45s;}
+
+@media(max-width:768px){
+  .hero-bracket{width:28px;height:28px;}
+  .hero-bracket-1,.hero-bracket-2{top:118px;}
+  .hero-bracket-1{left:14px;}.hero-bracket-2{right:14px;}
+  .hero-bracket-3{left:14px;bottom:20px;}.hero-bracket-4{right:14px;bottom:20px;}
+}
+
+/* Drawing info labels - タイプライター */
+.hero-meta-tl,.hero-meta-tr{
+  position:absolute;top:170px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--cyan-glow);
+  letter-spacing:0.2em;line-height:1.9;
+  z-index:3;font-weight:500;
+  text-shadow:0 1px 2px rgba(0,0,0,0.4);
+  opacity:0;
+  animation:fadeUp 0.6s ease 1.2s forwards;
+}
+.hero-meta-tl{left:32px;padding-left:24px;}
+.hero-meta-tr{right:32px;padding-right:24px;text-align:right;}
+.hero-meta-tl::before{
+  content:'';position:absolute;left:0;top:50%;
+  width:14px;height:1px;background:var(--cyan-glow);
+  opacity:0;
+  animation:fadeUp 0.4s ease 1.4s forwards;
+}
+.hero-meta-tr::after{
+  content:'';position:absolute;right:0;top:50%;
+  width:14px;height:1px;background:var(--cyan-glow);
+  opacity:0;
+  animation:fadeUp 0.4s ease 1.4s forwards;
+}
+
+@media(max-width:1024px){
+  .hero-meta-tl,.hero-meta-tr{display:none;}
+}
+
+.hero-content{
+  position:relative;z-index:3;
+  max-width:1240px;margin:0 auto;padding:0 32px;
+  width:100%;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 20px;
+  background:rgba(77,182,232,0.08);
+  border:1px solid rgba(77,182,232,0.4);
+  color:var(--cyan-glow);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:500;letter-spacing:0.15em;
+  margin-bottom:36px;
+  opacity:0;
+  animation:fadeUp 0.7s ease 1.0s forwards;
+}
+.hero-tag::before{
+  content:'';width:8px;height:8px;background:var(--rust-bright);
+  box-shadow:0 0 10px var(--rust-bright);
+  animation:recDot 1s steps(1,end) 2s infinite;
+}
+.hero h1{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(38px,7vw,84px);
+  font-weight:900;line-height:1.18;letter-spacing:-0.02em;
+  margin-bottom:32px;
+  opacity:0;
+  animation:craneDrop 1.0s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s forwards;
+}
+.hero h1 .highlight{
+  color:var(--paper);position:relative;display:inline-block;
+}
+.hero h1 .highlight::after{
+  content:'';position:absolute;left:0;right:0;bottom:-6px;height:3px;
+  background:var(--rust);
+  transform:scaleX(0);transform-origin:left;
+  animation:drawCorner-h 0.6s cubic-bezier(0.55, 0, 0.45, 1) 2.0s forwards;
+}
+.hero h1 .price{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.25em;color:var(--rust-bright);
+  letter-spacing:0;text-shadow:0 0 30px rgba(255,118,66,0.4);
+  display:inline-block;
+  animation:stampDown 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s both;
+}
+/* price 衝撃波 */
+.hero h1 .price::before{
+  content:'';position:absolute;inset:-10px -20px;
+  border:2px solid var(--rust-bright);
+  opacity:0;pointer-events:none;
+  animation:shockwave 0.8s ease-out 2.0s forwards;
+}
+.hero h1 .price{position:relative;}
+
+.hero-sub{
+  font-size:clamp(15px,1.7vw,18px);
+  line-height:2;color:rgba(244,236,216,0.85);
+  max-width:680px;margin-bottom:48px;
+  opacity:0;
+  animation:fadeUp 0.8s ease 2.0s forwards;
+  border-left:2px solid var(--cyan);
+  padding-left:24px;
+}
+.hero-badges{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:52px;
+}
+.hero-badge{
+  padding:10px 20px;
+  background:rgba(244,236,216,0.05);
+  border:1px solid rgba(244,236,216,0.2);
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;font-weight:500;letter-spacing:0.05em;
+  position:relative;
+  opacity:0;
+  animation:badgeClick 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.hero-badge:nth-child(1){animation-delay:2.3s;}
+.hero-badge:nth-child(2){animation-delay:2.4s;}
+.hero-badge:nth-child(3){animation-delay:2.5s;}
+.hero-badge:nth-child(4){animation-delay:2.6s;}
+.hero-badge:nth-child(5){animation-delay:2.7s;}
+.hero-badge::before{
+  content:'';position:absolute;left:8px;top:50%;
+  width:4px;height:4px;background:var(--cyan);
+  transform:translateY(-50%);
+}
+.hero-badge{padding-left:24px;}
+.hero-badge strong{color:var(--warning);font-weight:700;}
+
+.hero-cta{
+  display:flex;flex-wrap:wrap;gap:16px;
+  opacity:0;
+  animation:fadeUp 0.7s ease 2.9s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:20px 40px;
+  font-weight:700;font-size:15px;letter-spacing:0.08em;
+  transition:all 0.25s;
+  position:relative;
+  font-family:'Noto Sans JP',sans-serif;
+}
+.btn-primary{
+  background:var(--rust);color:var(--paper-light);
+  border:1px solid var(--rust-bright);
+  box-shadow:6px 6px 0 var(--blueprint-deep);
+}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--blueprint-deep);background:var(--rust-bright);}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--blueprint-deep);}
+.btn-secondary{
+  background:transparent;color:var(--paper);
+  border:1px solid var(--cyan);
+}
+.btn-secondary:hover{background:rgba(77,182,232,0.1);color:var(--cyan-glow);}
+.btn-arrow{
+  width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform 0.2s;font-size:14px;
+}
+.btn:hover .btn-arrow{transform:translateX(4px);}
+
+.hero-scroll{
+  position:absolute;bottom:50px;left:50%;transform:translateX(-50%);z-index:3;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.4em;color:var(--cyan);
+  font-weight:500;display:flex;flex-direction:column;align-items:center;gap:12px;
+  opacity:0;
+  animation:fadeUp 0.8s ease 3.5s forwards;
+}
+.hero-scroll::after{
+  content:'';width:1px;height:36px;
+  background:linear-gradient(180deg, var(--cyan), transparent);
+  animation:scrollLine 2s ease-in-out infinite;
+}
+@media(max-width:768px){.hero-scroll{display:none;}}
+
+/* ==========================================
+   SECTION HEADER (図面注釈風)
+   ========================================== */
+.section-coord{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.25em;
+  color:var(--rust);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+  font-weight:500;
+}
+.section-coord::before{
+  content:'';width:32px;height:1px;background:var(--rust);
+}
+.section-coord::after{
+  content:'';width:6px;height:6px;background:var(--rust);
+  margin-left:-4px;border-radius:50%;
+}
+.section-coord-tag{padding:3px 10px;border:1px solid var(--rust);font-weight:700;}
+
+.section-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(30px,4.5vw,52px);
+  font-weight:900;line-height:1.3;letter-spacing:-0.02em;
+  color:var(--blueprint);
+  margin-bottom:28px;
+}
+.section-title .accent{color:var(--rust);}
+.section-title-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--ink-mute);
+  font-weight:500;letter-spacing:0.15em;
+  display:block;margin-bottom:8px;
+}
+.section-lead{
+  font-size:16px;line-height:2;color:var(--ink-soft);
+  max-width:740px;margin-bottom:64px;
+  font-weight:400;
+}
+
+/* ==========================================
+   PROBLEM (検査リスト風)
+   ========================================== */
+.problem{
+  background:var(--paper);
+  position:relative;
+}
+.problem::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.6;
+}
+.problem-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:0;margin-top:60px;
+  border:1px solid var(--line);
+  background:var(--paper-light);
+  position:relative;
+}
+.problem-item{
+  padding:28px 32px;
+  display:flex;align-items:flex-start;gap:18px;
+  border-right:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  position:relative;
+  transition:all 0.3s;
+  background:var(--paper-light);
+}
+.problem-item:hover{background:#fff;}
+.problem-item:hover .problem-check{background:var(--rust);color:var(--paper);}
+.problem-check{
+  flex-shrink:0;width:32px;height:32px;
+  border:1.5px solid var(--blueprint);
+  background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;font-size:14px;
+  color:var(--blueprint);
+  transition:all 0.3s;
+}
+.problem-num{
+  position:absolute;top:8px;right:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;color:var(--ink-mute);
+  letter-spacing:0.15em;
+}
+.problem-text{
+  font-weight:500;color:var(--blueprint-deep);
+  font-size:15px;line-height:1.75;
+  padding-top:4px;
+}
+
+/* ==========================================
+   SOLUTION (青焼き図面)
+   ========================================== */
+.solution{
+  background:var(--blueprint);
+  color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.solution::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.1) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.solution::after{
+  content:'';position:absolute;inset:40px;
+  border:1px solid rgba(77,182,232,0.3);
+  pointer-events:none;
+}
+.solution .section-coord{color:var(--cyan-glow);}
+.solution .section-coord::before,.solution .section-coord::after{background:var(--cyan-glow);}
+.solution .section-coord-tag{border-color:var(--cyan-glow);}
+.solution .section-title{color:var(--paper);}
+.solution .section-title-num{color:var(--cyan);}
+.solution .section-lead{color:rgba(244,236,216,0.8);}
+.solution-content{position:relative;z-index:2;}
+.solution-quote{
+  margin-top:56px;padding:36px 40px;
+  background:rgba(244,236,216,0.04);
+  border:1px solid var(--cyan);
+  border-left:4px solid var(--rust);
+  font-family:'Noto Serif JP',serif;
+  font-size:20px;line-height:1.9;font-weight:500;
+  position:relative;
+}
+.solution-quote::before{
+  content:'NOTE';position:absolute;top:-10px;left:24px;
+  background:var(--blueprint);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.3em;color:var(--cyan);
+  padding:0 10px;font-weight:700;
+}
+.solution-quote strong{color:var(--rust-bright);}
+
+/* ==========================================
+   COMPARE (寸法線つき比較表)
+   ========================================== */
+.compare{background:var(--paper);position:relative;}
+.compare::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.5;
+}
+.compare-content{position:relative;z-index:1;}
+.compare-table{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-top:60px;
+  border:1px solid var(--blueprint);
+  background:var(--paper-light);
+  position:relative;
+}
+@media(max-width:768px){.compare-table{grid-template-columns:1fr;}}
+.compare-card{
+  padding:56px 44px;
+  position:relative;
+}
+.compare-card-bad{
+  background:var(--paper-light);
+  border-right:1px solid var(--blueprint);
+}
+@media(max-width:768px){
+  .compare-card-bad{border-right:none;border-bottom:1px solid var(--blueprint);}
+}
+.compare-card-good{
+  background:var(--blueprint);
+  color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.compare-card-good::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.08) 1px, transparent 1px);
+  background-size:30px 30px;
+}
+.compare-card-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.25em;font-weight:700;
+  display:inline-block;padding:5px 12px;margin-bottom:14px;
+  position:relative;z-index:1;
+}
+.compare-card-bad .compare-card-tag{
+  background:var(--ink-mute);color:var(--paper-light);
+}
+.compare-card-good .compare-card-tag{
+  background:var(--rust);color:var(--paper-light);
+}
+.compare-card-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:24px;font-weight:900;line-height:1.4;
+  margin-bottom:36px;position:relative;z-index:1;
+}
+.compare-card-bad .compare-card-title{color:var(--blueprint);}
+.compare-card-good .compare-card-title{color:var(--paper);}
+.compare-list{list-style:none;position:relative;z-index:1;}
+.compare-list li{
+  padding:18px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-bottom:1px dashed rgba(10,37,64,0.2);
+  font-size:14px;
+}
+.compare-card-good .compare-list li{border-bottom-color:rgba(77,182,232,0.25);}
+.compare-list li:last-child{border-bottom:none;}
+.compare-list .label{font-weight:500;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;}
+.compare-list .value{font-weight:700;text-align:right;font-size:14px;}
+.compare-card-bad .value-bad{color:var(--rust);}
+.compare-card-good .value-good{color:var(--cyan-glow);}
+
+/* The big VS dimension callout */
+.compare-conclusion{
+  margin-top:80px;padding:60px 48px;
+  background:var(--blueprint-deep);
+  color:var(--paper);text-align:center;
+  position:relative;
+  border:1px solid var(--cyan);
+}
+.compare-conclusion::before,.compare-conclusion::after{
+  content:'';position:absolute;width:24px;height:24px;
+  border:2px solid var(--rust);
+}
+.compare-conclusion::before{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.compare-conclusion::after{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+.compare-conclusion-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.4em;color:var(--cyan);font-weight:700;
+  margin-bottom:24px;display:block;
+}
+.compare-conclusion-text{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(24px,4vw,42px);
+  font-weight:900;line-height:1.5;
+}
+.compare-conclusion-text .big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4em;color:var(--rust-bright);
+  display:inline-block;margin:0 6px;line-height:0.8;
+}
+
+/* ==========================================
+   SERVICES (パーツリスト風)
+   ========================================== */
+.services{
+  background:var(--paper-light);
+  position:relative;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:0;margin-top:60px;
+  border:1px solid var(--line);
+}
+.service-card{
+  background:var(--paper-light);
+  padding:40px 30px;
+  border-right:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  transition:all 0.3s;
+  position:relative;
+}
+.service-card:hover{background:#fff;}
+.service-card:hover .service-icon{color:var(--rust);}
+.service-card:hover .service-num{color:var(--rust);}
+.service-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.2em;
+  color:var(--ink-mute);font-weight:700;
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.service-num::before{
+  content:'';width:14px;height:1px;background:currentColor;
+}
+.service-icon{
+  width:42px;height:42px;
+  margin-bottom:24px;
+  color:var(--blueprint);
+  transition:color 0.3s;
+}
+.service-name{
+  font-family:'Noto Serif JP',serif;
+  font-size:18px;font-weight:700;
+  color:var(--blueprint);line-height:1.5;
+}
+
+/* ==========================================
+   DIFFERENTIATION
+   ========================================== */
+.diff{background:var(--paper);position:relative;}
+.diff::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.5;
+}
+.diff-content{position:relative;z-index:1;}
+.diff-layout{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center;
+}
+@media(max-width:900px){.diff-layout{grid-template-columns:1fr;gap:48px;}}
+.diff-visual{
+  position:relative;
+  aspect-ratio:1;max-width:480px;width:100%;
+  background:var(--blueprint-deep);
+  border:1px solid var(--cyan);
+  overflow:hidden;
+}
+.diff-visual svg{width:100%;height:100%;}
+.diff-points{margin-top:36px;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);}
+.diff-point{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:22px 26px;
+  background:var(--paper-light);
+  border-bottom:1px dashed var(--line);
+}
+.diff-point:last-child{border-bottom:none;}
+.diff-point-num{
+  flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;font-size:13px;color:var(--rust);
+  letter-spacing:0.1em;
+  width:32px;
+}
+.diff-point-text{font-weight:500;font-size:15px;color:var(--blueprint-deep);line-height:1.75;}
+
+/* ==========================================
+   REASONS
+   ========================================== */
+.reasons{
+  background:var(--paper-light);
+  position:relative;overflow:hidden;
+}
+.reasons-bignum{
+  position:absolute;left:-30px;top:60px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(140px, 22vw, 260px);
+  color:rgba(10,37,64,0.04);
+  line-height:0.85;font-weight:700;
+  pointer-events:none;letter-spacing:-0.02em;
+  z-index:0;
+}
+.reasons-content{position:relative;z-index:1;}
+.reasons-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:0;margin-top:60px;
+  border:1px solid var(--line);
+}
+.reason-card{
+  background:var(--paper-light);
+  padding:40px 32px;
+  border-right:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  position:relative;
+  transition:all 0.3s;
+  display:flex;flex-direction:column;
+}
+.reason-card:hover{background:#fff;}
+.reason-card.featured{
+  background:var(--blueprint);
+  color:var(--paper);
+}
+.reason-card.featured:hover{background:var(--blueprint-deep);}
+.reason-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:76px;line-height:0.9;
+  color:var(--blueprint);
+  margin-bottom:8px;
+  display:flex;align-items:baseline;gap:8px;
+}
+.reason-card.featured .reason-num{color:var(--rust-bright);}
+.reason-num-prefix{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+  color:var(--rust);letter-spacing:0.2em;
+}
+.reason-card.featured .reason-num-prefix{color:var(--cyan-glow);}
+.reason-divider{
+  width:42px;height:2px;
+  background:var(--rust);
+  margin-bottom:22px;
+}
+.reason-card.featured .reason-divider{background:var(--cyan-glow);}
+.reason-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:18px;font-weight:900;
+  color:var(--blueprint);line-height:1.55;
+  margin-bottom:14px;
+}
+.reason-card.featured .reason-title{color:var(--paper);}
+.reason-text{
+  font-size:13px;line-height:1.85;
+  color:var(--ink-soft);
+}
+.reason-card.featured .reason-text{color:rgba(244,236,216,0.8);}
+
+.reasons-conclusion{
+  margin-top:60px;
+  background:var(--blueprint-deep);
+  color:var(--paper);
+  padding:56px 48px;
+  text-align:center;
+  position:relative;
+  border:1px solid var(--cyan);
+}
+.reasons-conclusion::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.06) 1px, transparent 1px);
+  background-size:30px 30px;
+}
+.reasons-conclusion-content{position:relative;z-index:1;}
+.reasons-conclusion-label{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.4em;color:var(--cyan-glow);font-weight:700;
+  padding:6px 18px;border:1px solid var(--cyan);
+  margin-bottom:28px;
+}
+.reasons-conclusion-text{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(18px,2.6vw,26px);
+  font-weight:900;line-height:1.8;
+}
+.reasons-conclusion-text .accent{color:var(--cyan-glow);}
+.reasons-conclusion-text .big{
+  font-size:1.2em;color:var(--rust-bright);font-weight:900;
+}
+
+/* ==========================================
+   RECRUITMENT SITE
+   ========================================== */
+.recsite{background:var(--paper);position:relative;}
+.recsite::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.5;
+}
+.recsite-content{position:relative;z-index:1;}
+.recsite-banner{
+  background:var(--blueprint);
+  color:var(--paper);
+  padding:60px 56px;
+  display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;
+  position:relative;
+  border:1px solid var(--cyan);
+}
+.recsite-banner::before,.recsite-banner::after{
+  content:'';position:absolute;width:24px;height:24px;
+  border:2px solid var(--rust);
+}
+.recsite-banner::before{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.recsite-banner::after{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+@media(max-width:768px){.recsite-banner{grid-template-columns:1fr;padding:36px 26px;gap:24px;}}
+.recsite-tag-wrap{position:relative;}
+.recsite-tag-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--cyan-glow);letter-spacing:0.25em;
+  font-weight:700;margin-bottom:8px;
+}
+.recsite-tag{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:88px;font-weight:700;line-height:0.9;
+  color:var(--rust-bright);
+  letter-spacing:-0.02em;
+}
+.recsite-banner-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:28px;font-weight:900;line-height:1.55;
+  margin-bottom:18px;
+}
+.recsite-banner-text{font-size:15px;line-height:1.95;color:rgba(244,236,216,0.8);}
+.recsite-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:0;margin-top:40px;
+  border:1px solid var(--line);
+}
+.recsite-list-item{
+  padding:20px 22px;
+  background:var(--paper-light);
+  border-right:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  font-size:14px;font-weight:700;color:var(--blueprint);
+  display:flex;align-items:center;gap:12px;
+  font-family:'Noto Serif JP',serif;
+}
+.recsite-list-item::before{
+  content:'';width:10px;height:10px;border:1.5px solid var(--rust);flex-shrink:0;
+}
+
+/* ==========================================
+   CASES (検査報告書風)
+   ========================================== */
+.cases{
+  background:var(--blueprint);
+  color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.cases::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.08) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.cases .section-coord{color:var(--cyan-glow);}
+.cases .section-coord::before,.cases .section-coord::after{background:var(--cyan-glow);}
+.cases .section-coord-tag{border-color:var(--cyan-glow);}
+.cases .section-title{color:var(--paper);}
+.cases .section-title-num{color:var(--cyan);}
+.cases .section-lead{color:rgba(244,236,216,0.75);}
+.cases-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;margin-top:60px;position:relative;
+}
+.case-card{
+  background:rgba(244,236,216,0.04);
+  border:1px solid rgba(77,182,232,0.3);
+  padding:0;
+  transition:all 0.3s;
+  display:flex;flex-direction:column;
+  position:relative;
+}
+.case-card:hover{
+  border-color:var(--rust);
+  background:rgba(244,236,216,0.07);
+  transform:translateY(-4px);
+}
+.case-head{
+  padding:22px 28px;
+  background:rgba(10,37,64,0.5);
+  border-bottom:1px solid rgba(77,182,232,0.25);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.case-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;letter-spacing:0.15em;
+  color:var(--rust-bright);font-weight:700;
+}
+.case-status{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:0.2em;
+  color:var(--cyan-glow);
+  padding:3px 8px;border:1px solid var(--cyan-glow);
+}
+.case-body{padding:30px 28px;display:flex;flex-direction:column;flex:1;}
+.case-name{
+  font-family:'Noto Serif JP',serif;
+  font-size:21px;font-weight:900;
+  margin-bottom:24px;line-height:1.4;
+}
+.case-row{
+  padding:14px 0;
+  border-top:1px dashed rgba(244,236,216,0.15);
+  font-size:13px;
+}
+.case-row-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.2em;
+  color:var(--cyan-glow);
+  margin-bottom:6px;font-weight:700;
+}
+.case-row-text{color:rgba(244,236,216,0.9);line-height:1.7;}
+.case-result{
+  margin-top:20px;padding:16px 18px;
+  background:rgba(196,90,44,0.15);
+  border:1px solid rgba(232,118,66,0.4);
+  border-left:3px solid var(--rust);
+}
+.case-result-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.2em;
+  color:var(--warning);font-weight:700;margin-bottom:6px;
+}
+.case-result-text{
+  font-family:'Noto Serif JP',serif;
+  font-weight:700;font-size:16px;color:var(--paper);
+}
+.case-voice{
+  margin-top:auto;padding:20px 0 4px;
+  font-size:13px;line-height:1.85;
+  color:rgba(244,236,216,0.7);
+  position:relative;padding-left:24px;
+  font-family:'Noto Serif JP',serif;
+}
+.case-voice::before{
+  content:'';position:absolute;left:0;top:24px;
+  width:14px;height:1px;background:var(--rust);
+}
+.cases-note{
+  margin-top:36px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.05em;
+  color:rgba(244,236,216,0.5);text-align:center;
+}
+
+/* ==========================================
+   GUARANTEE (公式書類風)
+   ========================================== */
+.guarantee{background:var(--paper);position:relative;}
+.guarantee::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.5;
+}
+.guarantee-content{position:relative;z-index:1;}
+.guarantee-card{
+  background:var(--paper-light);
+  border:1px solid var(--blueprint);
+  padding:64px 56px;
+  display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;
+  position:relative;
+}
+.guarantee-card::before,.guarantee-card::after{
+  content:'';position:absolute;width:24px;height:24px;
+  border:2px solid var(--rust);
+}
+.guarantee-card::before{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.guarantee-card::after{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+@media(max-width:768px){.guarantee-card{grid-template-columns:1fr;padding:40px 26px;}}
+.guarantee-stamp{
+  width:200px;height:200px;
+  border:4px double var(--rust);
+  border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Noto Serif JP',serif;
+  font-weight:900;color:var(--rust);
+  background:var(--paper-light);
+  text-align:center;
+  position:relative;
+  transform:rotate(-6deg);
+}
+.guarantee-stamp::before{
+  content:'';position:absolute;inset:10px;
+  border:1px dashed var(--rust);border-radius:50%;
+}
+.guarantee-stamp-top,.guarantee-stamp-bottom{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.3em;
+  position:absolute;
+}
+.guarantee-stamp-top{top:20px;}
+.guarantee-stamp-bottom{bottom:20px;}
+.guarantee-stamp-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:60px;line-height:1;letter-spacing:0;
+}
+.guarantee-stamp-text{font-size:13px;margin-top:4px;font-weight:700;letter-spacing:0.05em;}
+.guarantee-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:34px;font-weight:900;line-height:1.45;
+  color:var(--blueprint);margin-bottom:20px;
+}
+.guarantee-title .accent{color:var(--rust);}
+.guarantee-text{
+  font-size:15px;line-height:2;color:var(--ink);
+  margin-bottom:20px;
+}
+.guarantee-note{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--ink-mute);line-height:1.8;
+  padding:14px 18px;background:var(--paper);border-left:2px solid var(--blueprint);
+}
+
+/* ==========================================
+   UNLIMITED (採用し放題)
+   ========================================== */
+.unlimited{
+  background:var(--blueprint-deep);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+}
+.unlimited::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.08) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.unlimited::after{
+  content:'';position:absolute;inset:40px;
+  border:1px solid rgba(77,182,232,0.25);
+  pointer-events:none;
+}
+.unlimited .section-coord{color:var(--cyan-glow);}
+.unlimited .section-coord::before,.unlimited .section-coord::after{background:var(--cyan-glow);}
+.unlimited .section-coord-tag{border-color:var(--cyan-glow);}
+.unlimited .section-title{color:var(--paper);}
+.unlimited .section-title-num{color:var(--cyan);}
+.unlimited .section-lead{color:rgba(244,236,216,0.8);}
+.unlimited-content{position:relative;z-index:2;}
+
+.unlimited-vs{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  gap:24px;align-items:stretch;
+  margin-top:60px;position:relative;
+}
+@media(max-width:900px){
+  .unlimited-vs{grid-template-columns:1fr;gap:16px;}
+}
+.unlimited-side{
+  padding:44px 36px;
+  position:relative;
+  display:flex;flex-direction:column;
+  background:rgba(244,236,216,0.04);
+  border:1px solid rgba(77,182,232,0.3);
+}
+.unlimited-side-bad{background:rgba(196,90,44,0.05);border-color:rgba(196,90,44,0.4);}
+.unlimited-side-good{background:rgba(77,182,232,0.05);border-color:var(--cyan);}
+.unlimited-side-bad::before,.unlimited-side-good::before{
+  content:'';position:absolute;width:18px;height:18px;
+  border:2px solid;top:-2px;left:-2px;border-right:none;border-bottom:none;
+}
+.unlimited-side-bad::after,.unlimited-side-good::after{
+  content:'';position:absolute;width:18px;height:18px;
+  border:2px solid;bottom:-2px;right:-2px;border-left:none;border-top:none;
+}
+.unlimited-side-bad::before,.unlimited-side-bad::after{border-color:var(--rust);}
+.unlimited-side-good::before,.unlimited-side-good::after{border-color:var(--cyan-glow);}
+
+.unlimited-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.25em;font-weight:700;
+  display:inline-block;padding:5px 14px;margin-bottom:20px;
+  align-self:flex-start;
+}
+.unlimited-side-bad .unlimited-tag{background:var(--rust);color:var(--paper-light);}
+.unlimited-side-good .unlimited-tag{background:var(--cyan-glow);color:var(--blueprint-deep);}
+
+.unlimited-side-name{
+  font-family:'Noto Serif JP',serif;
+  font-size:19px;font-weight:900;line-height:1.55;
+  color:var(--paper);margin-bottom:28px;
+}
+
+.unlimited-cost{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.2em;font-weight:700;
+  color:rgba(244,236,216,0.5);
+  margin-bottom:10px;
+}
+.unlimited-amount-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px, 7vw, 80px);
+  line-height:0.9;font-weight:400;letter-spacing:-0.01em;
+  display:block;margin-bottom:8px;
+}
+.unlimited-side-bad .unlimited-amount-big{color:var(--rust-bright);}
+.unlimited-side-good .unlimited-amount-big{color:var(--cyan-glow);}
+.unlimited-amount-sub{
+  font-size:13px;font-weight:500;
+  color:rgba(244,236,216,0.65);
+  letter-spacing:0.05em;line-height:1.6;
+}
+
+.unlimited-calc{
+  margin-top:24px;padding:18px 20px;
+  background:rgba(10,37,64,0.5);
+  border:1px dashed rgba(77,182,232,0.3);
+}
+.unlimited-side-bad .unlimited-calc{
+  border-color:rgba(196,90,44,0.4);
+  background:rgba(196,90,44,0.08);
+}
+.unlimited-calc-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.2em;font-weight:700;
+  color:var(--warning);
+  margin-bottom:12px;
+}
+.unlimited-calc-row{
+  display:flex;justify-content:space-between;
+  font-size:13px;padding:6px 0;
+  color:rgba(244,236,216,0.85);
+}
+.unlimited-calc-row .num{
+  font-family:'JetBrains Mono',monospace;font-weight:700;
+  color:var(--paper);
+}
+.unlimited-calc-total{
+  margin-top:12px;padding-top:12px;
+  border-top:1px solid rgba(244,236,216,0.2);
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:'Noto Serif JP',serif;font-weight:700;
+}
+.unlimited-calc-total-label{font-size:13px;color:var(--paper);}
+.unlimited-side-bad .unlimited-calc-total-amt{color:var(--rust-bright);}
+.unlimited-side-good .unlimited-calc-total-amt{color:var(--cyan-glow);}
+.unlimited-calc-total-amt{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;
+}
+
+.unlimited-vs-divider{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0;position:relative;
+}
+.unlimited-vs-mark{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:48px;line-height:1;color:var(--rust-bright);
+  letter-spacing:0.05em;
+  padding:14px 24px;
+  border:2px solid var(--rust);
+  background:var(--blueprint-deep);
+  position:relative;
+}
+.unlimited-vs-mark::before,.unlimited-vs-mark::after{
+  content:'';position:absolute;width:8px;height:8px;
+  border:1.5px solid var(--rust);
+}
+.unlimited-vs-mark::before{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.unlimited-vs-mark::after{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+@media(max-width:900px){
+  .unlimited-vs-divider{padding:4px 0;}
+  .unlimited-vs-mark{font-size:32px;padding:8px 18px;}
+}
+
+.unlimited-banner{
+  margin-top:64px;padding:56px 48px;
+  background:var(--rust);
+  color:var(--paper-light);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--rust-bright);
+}
+.unlimited-banner::before{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(
+    -45deg,
+    rgba(244,236,216,0.05) 0 14px,
+    transparent 14px 28px
+  );
+}
+.unlimited-banner-c1,.unlimited-banner-c2,.unlimited-banner-c3,.unlimited-banner-c4{
+  position:absolute;width:22px;height:22px;
+  border:2px solid var(--paper-light);
+}
+.unlimited-banner-c1{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.unlimited-banner-c2{top:-2px;right:-2px;border-left:none;border-bottom:none;}
+.unlimited-banner-c3{bottom:-2px;left:-2px;border-right:none;border-top:none;}
+.unlimited-banner-c4{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+
+.unlimited-banner-content{position:relative;z-index:1;}
+.unlimited-banner-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.4em;font-weight:700;
+  color:rgba(244,236,216,0.85);
+  margin-bottom:20px;
+  display:inline-block;padding:5px 16px;
+  border:1px solid rgba(244,236,216,0.4);
+}
+.unlimited-banner-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(26px,4.6vw,42px);
+  font-weight:900;line-height:1.45;
+  margin-bottom:20px;
+}
+.unlimited-banner-title .huge{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.45em;
+  display:inline-block;line-height:0.8;
+  letter-spacing:-0.01em;
+  color:var(--paper-light);
+  text-shadow:3px 3px 0 var(--blueprint-deep);
+  margin:0 4px;
+}
+.unlimited-banner-sub{
+  font-size:15px;line-height:2;
+  color:rgba(244,236,216,0.9);
+  max-width:620px;margin:0 auto;
+}
+
+/* ==========================================
+   LIMITED (受付枠ゲージ)
+   ========================================== */
+.limited{
+  background:var(--paper-light);
+  position:relative;
+}
+.limited::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.5;
+}
+.limited-content{position:relative;z-index:1;}
+.limited-card{
+  background:var(--paper-light);
+  border:1px solid var(--blueprint);
+  padding:60px 52px;
+  position:relative;
+}
+.limited-card::before,.limited-card::after{
+  content:'';position:absolute;width:24px;height:24px;
+  border:2px solid var(--rust);
+}
+.limited-card::before{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.limited-card::after{top:-2px;right:-2px;border-left:none;border-bottom:none;}
+.limited-card-bl,.limited-card-br{
+  content:'';position:absolute;width:24px;height:24px;
+  border:2px solid var(--rust);
+}
+.limited-card-bl{bottom:-2px;left:-2px;border-right:none;border-top:none;}
+.limited-card-br{bottom:-2px;right:-2px;border-left:none;border-top:none;}
+.limited-card-tag{
+  position:absolute;top:-12px;right:32px;
+  background:var(--rust);color:var(--paper-light);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.25em;font-weight:700;
+  padding:6px 16px;
+}
+.limited-layout{
+  display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;
+}
+@media(max-width:768px){.limited-layout{grid-template-columns:1fr;gap:32px;}}
+.limited-counter{text-align:center;flex-shrink:0;}
+.limited-counter-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.25em;
+  color:var(--rust);font-weight:700;
+  margin-bottom:14px;
+}
+.limited-counter-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:140px;line-height:0.85;color:var(--blueprint);
+  display:flex;align-items:baseline;justify-content:center;gap:6px;
+}
+.limited-counter-num .slash{font-size:48px;color:var(--ink-mute);}
+.limited-counter-num .total{font-size:56px;color:var(--ink-mute);}
+.limited-counter-unit{
+  font-family:'Noto Serif JP',serif;
+  font-size:14px;font-weight:700;
+  color:var(--blueprint);margin-top:8px;letter-spacing:0.1em;
+}
+.limited-progress{
+  width:220px;height:6px;background:var(--paper-dark);
+  margin:20px auto 0;overflow:hidden;
+  position:relative;border:1px solid var(--blueprint);
+}
+.limited-progress-bar{
+  height:100%;background:var(--rust);
+  width:70%;position:relative;
+}
+.limited-progress-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg, transparent, rgba(244,236,216,0.4), transparent);
+  animation:shimmer 2s ease-in-out infinite;
+}
+.limited-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(24px,3.6vw,38px);
+  font-weight:900;line-height:1.45;
+  color:var(--blueprint);margin-bottom:22px;
+}
+.limited-title .accent{color:var(--rust);}
+.limited-text{
+  font-size:15px;line-height:2;
+  color:var(--ink);margin-bottom:28px;
+}
+.limited-text strong{
+  background:linear-gradient(transparent 60%, var(--warning) 60%);
+  font-weight:700;
+}
+.limited-reasons{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:0;margin-bottom:28px;border:1px solid var(--line);
+}
+.limited-reason{
+  padding:16px 18px;background:var(--paper);
+  border-right:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  font-size:13px;line-height:1.65;font-weight:500;color:var(--blueprint);
+}
+.limited-reason strong{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--rust);display:block;font-size:10px;
+  letter-spacing:0.2em;margin-bottom:6px;
+}
+.limited-note{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--ink-mute);line-height:1.75;
+  padding-top:20px;border-top:1px dashed var(--line);
+}
+
+/* ==========================================
+   PRICING (見積書風)
+   ========================================== */
+.pricing{
+  background:var(--blueprint);color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.pricing::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.08) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.pricing .section-coord{color:var(--cyan-glow);}
+.pricing .section-coord::before,.pricing .section-coord::after{background:var(--cyan-glow);}
+.pricing .section-coord-tag{border-color:var(--cyan-glow);}
+.pricing .section-title{color:var(--paper);}
+.pricing .section-title-num{color:var(--cyan);}
+.pricing-content{position:relative;z-index:1;}
+.price-card{
+  max-width:680px;margin:60px auto 0;
+  background:var(--paper-light);
+  color:var(--ink);
+  position:relative;
+  border:1px solid var(--cyan);
+}
+.price-card::before,.price-card::after{
+  content:'';position:absolute;width:24px;height:24px;
+  border:2px solid var(--rust);
+}
+.price-card::before{top:-2px;left:-2px;border-right:none;border-bottom:none;}
+.price-card::after{top:-2px;right:-2px;border-left:none;border-bottom:none;}
+.price-doc-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 36px;
+  background:var(--blueprint);color:var(--paper);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.2em;
+}
+.price-doc-head .pdh-title{color:var(--cyan-glow);font-weight:700;}
+.price-doc-head .pdh-date{color:rgba(244,236,216,0.6);}
+
+.price-body-top{
+  padding:48px 36px 36px;
+  text-align:center;
+  border-bottom:1px dashed var(--line-strong);
+}
+.price-plan{
+  font-family:'Noto Serif JP',serif;
+  font-size:18px;font-weight:700;
+  color:var(--blueprint);margin-bottom:24px;
+}
+.price-amount{
+  display:flex;align-items:baseline;justify-content:center;gap:8px;
+  margin-bottom:8px;
+}
+.price-currency{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--blueprint);}
+.price-number{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:140px;line-height:0.9;color:var(--blueprint);
+}
+.price-unit{font-size:18px;font-weight:700;color:var(--ink-soft);font-family:'Noto Serif JP',serif;}
+.price-tax{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--ink-mute);letter-spacing:0.15em;
+}
+
+.price-body{padding:48px 36px;}
+.price-body h4{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:0.3em;
+  color:var(--rust);
+  margin-bottom:28px;text-align:center;
+  display:flex;align-items:center;gap:12px;
+}
+.price-body h4::before,.price-body h4::after{
+  content:'';flex:1;height:1px;background:var(--line);
+}
+.price-features{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--line);
+}
+@media(max-width:480px){.price-features{grid-template-columns:1fr;}}
+.price-features li{
+  list-style:none;display:flex;align-items:center;gap:12px;
+  font-size:14px;color:var(--ink);
+  padding:14px 18px;
+  border-right:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  font-family:'Noto Serif JP',serif;font-weight:700;
+}
+.price-features li::before{
+  content:'■';color:var(--rust);font-size:10px;flex-shrink:0;
+}
+.price-footer{
+  padding:36px 36px;
+  background:var(--paper);
+  text-align:center;
+  border-top:1px solid var(--blueprint);
+}
+.price-footer-text{
+  font-family:'Noto Serif JP',serif;
+  font-weight:700;font-size:16px;color:var(--blueprint);
+  margin-bottom:24px;line-height:1.7;
+}
+
+/* ==========================================
+   FLOW (工程表風)
+   ========================================== */
+.flow{background:var(--paper);position:relative;}
+.flow::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.5;
+}
+.flow-content{position:relative;z-index:1;}
+.flow-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;margin-top:60px;
+  border:1px solid var(--blueprint);
+  position:relative;
+}
+@media(max-width:900px){
+  .flow-steps{grid-template-columns:1fr;}
+}
+.flow-step{
+  padding:36px 22px;text-align:center;
+  position:relative;
+  background:var(--paper-light);
+  border-right:1px solid var(--line);
+  transition:all 0.3s;
+}
+.flow-step:last-child{border-right:none;}
+@media(max-width:900px){.flow-step{border-right:none;border-bottom:1px solid var(--line);}}
+.flow-step:hover{background:#fff;}
+.flow-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.25em;
+  color:var(--rust);font-weight:700;margin-bottom:14px;
+}
+.flow-bignum{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:60px;line-height:1;color:var(--blueprint);
+  margin-bottom:18px;
+}
+.flow-name{
+  font-family:'Noto Serif JP',serif;
+  font-size:15px;font-weight:700;color:var(--blueprint);line-height:1.5;
+}
+
+/* ==========================================
+   FAQ
+   ========================================== */
+.faq{background:var(--paper-light);position:relative;}
+.faq-list{margin-top:60px;max-width:920px;margin-left:auto;margin-right:auto;border:1px solid var(--line);}
+.faq-item{
+  background:var(--paper-light);
+  border-bottom:1px dashed var(--line);
+  transition:all 0.3s;
+}
+.faq-item:last-child{border-bottom:none;}
+.faq-item.open{background:#fff;}
+.faq-question{
+  padding:24px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;width:100%;text-align:left;
+  font-weight:700;color:var(--blueprint);
+  font-family:'Noto Serif JP',serif;
+  font-size:16px;line-height:1.6;gap:24px;
+}
+.faq-q-mark{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--rust);font-weight:700;font-size:14px;
+  margin-right:14px;flex-shrink:0;letter-spacing:0.1em;
+}
+.faq-toggle{
+  flex-shrink:0;width:28px;height:28px;
+  border:1.5px solid var(--blueprint);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:18px;line-height:1;color:var(--blueprint);
+  transition:all 0.3s;
+}
+.faq-item.open .faq-toggle{background:var(--rust);color:var(--paper);border-color:var(--rust);transform:rotate(45deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+.faq-answer-inner{
+  padding:0 32px 28px;
+  display:flex;gap:14px;
+  color:var(--ink);font-size:15px;line-height:1.95;
+}
+.faq-a-mark{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--blueprint);font-weight:700;font-size:14px;
+  flex-shrink:0;letter-spacing:0.1em;
+}
+
+/* ==========================================
+   FINAL CTA
+   ========================================== */
+.final-cta{
+  background:var(--blueprint-deep);
+  color:var(--paper);
+  padding:140px 0;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.final-cta::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(77,182,232,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,182,232,0.1) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.final-cta::after{
+  content:'';position:absolute;inset:40px;
+  border:1px solid rgba(77,182,232,0.3);
+  pointer-events:none;
+}
+.final-cta-content{position:relative;z-index:2;}
+.final-cta-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;letter-spacing:0.4em;color:var(--cyan-glow);
+  font-weight:700;margin-bottom:32px;
+  display:inline-flex;align-items:center;gap:16px;
+}
+.final-cta-label::before,.final-cta-label::after{
+  content:'';width:32px;height:1px;background:var(--cyan-glow);
+}
+.final-cta h2{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(30px,5.5vw,56px);
+  font-weight:900;line-height:1.35;
+  margin-bottom:36px;
+}
+.final-cta h2 .accent{color:var(--rust-bright);}
+.final-cta-text{
+  font-size:17px;line-height:2;color:rgba(244,236,216,0.8);
+  max-width:660px;margin:0 auto 52px;
+}
+.final-cta-buttons{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;}
+
+/* ==========================================
+   FOOTER (図面凡例風)
+   ========================================== */
+.footer{
+  background:var(--blueprint);
+  color:rgba(244,236,216,0.6);
+  padding:48px 0 32px;
+  border-top:1px solid var(--cyan);
+  font-size:13px;
+  position:relative;
+}
+.footer::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:repeating-linear-gradient(90deg, var(--cyan) 0 8px, transparent 8px 16px);
+}
+.footer-inner{
+  max-width:1240px;margin:0 auto;padding:0 32px;
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;
+}
+.footer-logo{
+  color:var(--paper);font-weight:900;font-size:18px;
+  margin-bottom:8px;font-family:'Noto Serif JP',serif;
+}
+.footer-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.2em;color:var(--cyan-glow);
+}
+.footer-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:0.15em;
+  text-align:right;line-height:1.8;
+}
+
+/* ==========================================
+   STICKY MOBILE CTA
+   ========================================== */
+.mobile-cta{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:98;
+  background:var(--blueprint-deep);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:10px 12px;
+  border-top:2px solid var(--cyan);
+}
+.mobile-cta-inner{
+  display:grid;grid-template-columns:1fr;gap:6px;
+  max-width:480px;margin:0 auto;
+}
+.mobile-cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 16px;
+  background:var(--rust);color:var(--paper-light);
+  font-weight:700;font-size:14px;letter-spacing:0.06em;
+  border:1px solid var(--rust-bright);
+}
+.mobile-cta-btn svg{width:18px;height:18px;}
+.mobile-cta-note{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--warning);
+  text-align:center;letter-spacing:0.15em;font-weight:700;
+}
+@media(max-width:768px){
+  .mobile-cta{display:block;}
+  body{padding-bottom:88px;}
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+
+/* === BLUEPRINT INTRO === */
+/* Phase 1: コーナーマーカーが描画される */
+@keyframes drawCorner-h{
+  0%{transform:scaleX(0);}
+  100%{transform:scaleX(1);}
+}
+@keyframes drawCorner-v{
+  0%{transform:scaleY(0);}
+  100%{transform:scaleY(1);}
+}
+
+/* Phase 1: グリッドがフェードイン */
+@keyframes gridFadeIn{
+  0%{opacity:0;}
+  100%{opacity:1;}
+}
+
+/* Phase 1: タイプライター */
+@keyframes typeIn{
+  0%{width:0;}
+  100%{width:100%;}
+}
+@keyframes caret{
+  0%,100%{border-right-color:transparent;}
+  50%{border-right-color:var(--cyan-glow);}
+}
+
+/* Phase 2: 測量レーザー走査 */
+@keyframes laserScan{
+  0%{transform:translateX(-100%);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:1;}
+  100%{transform:translateX(100%);opacity:0;}
+}
+@keyframes laserScanLoop{
+  0%,40%{transform:translateX(-100%);opacity:0;}
+  45%{opacity:0.6;}
+  55%{opacity:0.6;}
+  60%,100%{transform:translateX(100%);opacity:0;}
+}
+
+/* Phase 3: タイトル設置(クレーン降下) */
+@keyframes craneDrop{
+  0%{opacity:0;transform:translateY(-40px) scaleY(0.6);}
+  60%{opacity:1;transform:translateY(2px) scaleY(1.02);}
+  75%{transform:translateY(-2px) scaleY(0.99);}
+  100%{opacity:1;transform:translateY(0) scaleY(1);}
+}
+
+/* Phase 3: スタンプ(衝撃) */
+@keyframes stampDown{
+  0%{opacity:0;transform:scale(1.6);filter:blur(8px);}
+  60%{opacity:1;transform:scale(0.96);filter:blur(0);}
+  80%{transform:scale(1.02);}
+  100%{transform:scale(1);}
+}
+
+/* Phase 3: バッジがカチッと組付く */
+@keyframes badgeClick{
+  0%{opacity:0;transform:translateX(-12px) skewX(-6deg);}
+  60%{opacity:1;transform:translateX(2px) skewX(2deg);}
+  100%{opacity:1;transform:translateX(0) skewX(0);}
+}
+
+/* Phase 3: 衝撃波 */
+@keyframes shockwave{
+  0%{transform:scale(0.6);opacity:0.5;border-width:3px;}
+  100%{transform:scale(2.4);opacity:0;border-width:0.5px;}
+}
+
+/* Phase 4: 環境演出 - 測量レーザーループ */
+@keyframes laserPulse{
+  0%,100%{opacity:0.3;}
+  50%{opacity:0.7;}
+}
+
+/* Phase 4: 録画ドット */
+@keyframes recDot{
+  0%,49%{opacity:0;}
+  50%,100%{opacity:1;}
+}
+
+/* === SVG stroke-dasharray drawing === */
+@keyframes drawStroke{
+  0%{stroke-dashoffset:1000;}
+  100%{stroke-dashoffset:0;}
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease, transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media(max-width:900px){
+  .section{padding:96px 0;}
+  .container{padding:0 22px;}
+  .section-title{font-size:30px;}
+}
+@media(max-width:768px){
+  .container{padding:0 16px;}
+  .section{padding:72px 0;}
+  body{line-height:1.75;}
+
+  /* HEADER */
+  .header-inner{padding:12px 16px;}
+  .logo{font-size:15px;gap:10px;}
+  .logo-mark{width:32px;height:32px;font-size:12px;}
+  .logo-meta{font-size:8px;letter-spacing:0.15em;}
+
+  /* HERO */
+  .hero{padding-top:124px;padding-bottom:80px;min-height:auto;}
+  .hero h1{font-size:36px;line-height:1.22;margin-bottom:26px;}
+  .hero-tag{font-size:10px;padding:6px 14px;margin-bottom:24px;letter-spacing:0.1em;}
+  .hero-sub{font-size:14px;line-height:1.95;margin-bottom:28px;padding-left:16px;}
+  .hero-sub br{display:none;}
+  .hero-badges{gap:8px;margin-bottom:32px;}
+  .hero-badge{font-size:11px;padding:8px 14px 8px 22px;}
+  .hero-badge::before{left:8px;}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:12px;}
+  .hero-cta .btn{justify-content:center;width:100%;}
+  .btn{padding:16px 24px;font-size:14px;}
+
+  /* SECTION HEADER */
+  .section-coord{font-size:10px;letter-spacing:0.2em;margin-bottom:14px;}
+  .section-coord::before{width:20px;}
+  .section-coord-tag{font-size:10px;padding:2px 8px;}
+  .section-title-num{font-size:11px;margin-bottom:6px;}
+  .section-title{font-size:26px;line-height:1.4;margin-bottom:18px;}
+  .section-lead{font-size:14px;line-height:1.95;margin-bottom:40px;}
+
+  /* PROBLEM */
+  .problem-grid{margin-top:36px;}
+  .problem-item{padding:22px 22px;gap:14px;}
+  .problem-check{width:28px;height:28px;font-size:12px;}
+  .problem-text{font-size:14px;line-height:1.65;}
+  .problem-num{font-size:8px;top:6px;right:8px;}
+
+  /* SOLUTION */
+  .solution::after{inset:20px;}
+  .solution-quote{padding:24px 22px;font-size:15px;line-height:1.85;margin-top:36px;}
+  .solution-quote br{display:none;}
+
+  /* COMPARE */
+  .compare-table{margin-top:36px;}
+  .compare-card{padding:32px 24px;}
+  .compare-card-tag{font-size:10px;padding:4px 10px;}
+  .compare-card-title{font-size:20px;margin-bottom:22px;}
+  .compare-list li{padding:14px 0;font-size:13px;}
+  .compare-list .label{font-size:11px;}
+  .compare-conclusion{padding:36px 22px;margin-top:48px;}
+  .compare-conclusion-label{font-size:10px;margin-bottom:18px;}
+  .compare-conclusion-text{font-size:22px;line-height:1.55;}
+  .compare-conclusion-text .big{font-size:1.4em;}
+
+  /* SERVICES */
+  .services-grid{grid-template-columns:repeat(2,1fr);margin-top:36px;}
+  .service-card{padding:24px 16px;}
+  .service-num{font-size:10px;margin-bottom:14px;}
+  .service-icon{width:32px;height:32px;margin-bottom:16px;}
+  .service-name{font-size:14px;line-height:1.45;}
+
+  /* DIFF */
+  .diff-layout{gap:36px;}
+  .diff-visual{max-width:280px;margin:0 auto;}
+  .diff-point{padding:18px 20px;gap:14px;}
+  .diff-point-num{font-size:12px;width:24px;}
+  .diff-point-text{font-size:13px;line-height:1.7;}
+
+  /* REASONS */
+  .reasons-grid{margin-top:36px;}
+  .reason-card{padding:30px 24px;}
+  .reason-num{font-size:60px;}
+  .reason-num-prefix{font-size:11px;}
+  .reason-divider{width:32px;margin-bottom:16px;}
+  .reason-title{font-size:16px;line-height:1.55;margin-bottom:12px;}
+  .reason-text{font-size:13px;line-height:1.8;}
+  .reasons-conclusion{padding:36px 24px;margin-top:36px;}
+  .reasons-conclusion-label{font-size:10px;padding:5px 14px;margin-bottom:20px;letter-spacing:0.25em;}
+  .reasons-conclusion-text{font-size:17px;line-height:1.85;}
+  .reasons-conclusion-text br{display:none;}
+  .reasons-bignum{font-size:120px;top:30px;left:-10px;}
+
+  /* RECSITE */
+  .recsite-banner{padding:32px 22px;gap:24px;}
+  .recsite-tag{font-size:60px;}
+  .recsite-tag-label{font-size:10px;letter-spacing:0.2em;}
+  .recsite-banner-title{font-size:20px;line-height:1.55;margin-bottom:14px;}
+  .recsite-banner-title br{display:none;}
+  .recsite-banner-text{font-size:13px;line-height:1.85;}
+  .recsite-list{grid-template-columns:repeat(2,1fr);margin-top:24px;}
+  .recsite-list-item{padding:14px 14px;font-size:12px;gap:8px;}
+  .recsite-list-item::before{width:7px;height:7px;}
+
+  /* CASES */
+  .cases-grid{grid-template-columns:1fr;gap:16px;margin-top:36px;}
+  .case-head{padding:16px 22px;}
+  .case-num{font-size:12px;}
+  .case-status{font-size:8px;}
+  .case-body{padding:26px 22px;}
+  .case-name{font-size:18px;margin-bottom:18px;}
+  .case-row{padding:12px 0;font-size:13px;}
+  .case-row-label{font-size:10px;}
+  .case-row-text{font-size:13px;line-height:1.65;}
+  .case-result{padding:14px;margin-top:16px;}
+  .case-result-text{font-size:14px;}
+  .case-voice{font-size:12px;padding:16px 0 4px 22px;}
+  .cases-note{font-size:10px;margin-top:24px;}
+
+  /* GUARANTEE */
+  .guarantee-card{padding:36px 22px;gap:28px;}
+  .guarantee-stamp{width:160px;height:160px;margin:0 auto;}
+  .guarantee-stamp-top,.guarantee-stamp-bottom{font-size:8px;}
+  .guarantee-stamp-top{top:14px;}
+  .guarantee-stamp-bottom{bottom:14px;}
+  .guarantee-stamp-big{font-size:46px;}
+  .guarantee-stamp-text{font-size:11px;}
+  .guarantee-title{font-size:22px;line-height:1.45;margin-bottom:14px;}
+  .guarantee-text{font-size:13px;line-height:1.9;}
+  .guarantee-note{font-size:10px;line-height:1.7;padding:12px 14px;}
+
+  /* UNLIMITED */
+  .unlimited::after{inset:20px;}
+  .unlimited-vs{margin-top:36px;}
+  .unlimited-side{padding:28px 22px;}
+  .unlimited-tag{font-size:10px;padding:4px 10px;margin-bottom:14px;}
+  .unlimited-side-name{font-size:16px;margin-bottom:20px;line-height:1.5;}
+  .unlimited-cost{font-size:10px;margin-bottom:8px;}
+  .unlimited-amount-big{font-size:46px;}
+  .unlimited-amount-sub{font-size:12px;}
+  .unlimited-calc{padding:14px 16px;margin-top:18px;}
+  .unlimited-calc-label{font-size:9px;margin-bottom:10px;}
+  .unlimited-calc-row{font-size:12px;padding:4px 0;}
+  .unlimited-calc-total{margin-top:10px;padding-top:10px;}
+  .unlimited-calc-total-label{font-size:12px;}
+  .unlimited-calc-total-amt{font-size:26px;}
+  .unlimited-banner{padding:36px 22px;margin-top:36px;}
+  .unlimited-banner-label{font-size:10px;padding:4px 12px;margin-bottom:16px;letter-spacing:0.3em;}
+  .unlimited-banner-title{font-size:24px;line-height:1.5;margin-bottom:16px;}
+  .unlimited-banner-title br{display:none;}
+  .unlimited-banner-title .huge{font-size:1.3em;text-shadow:2px 2px 0 var(--blueprint-deep);}
+  .unlimited-banner-sub{font-size:13px;line-height:1.85;}
+
+  /* LIMITED */
+  .limited-card-tag{font-size:10px;padding:5px 12px;right:20px;}
+  .limited-layout{gap:24px;}
+  .limited-counter-label{font-size:10px;margin-bottom:8px;}
+  .limited-counter-num{font-size:96px;}
+  .limited-counter-num .slash{font-size:36px;}
+  .limited-counter-num .total{font-size:42px;}
+  .limited-counter-unit{font-size:13px;}
+  .limited-progress{width:180px;margin-top:16px;height:5px;}
+  .limited-title{font-size:22px;line-height:1.45;margin-bottom:16px;}
+  .limited-text{font-size:13px;line-height:1.9;margin-bottom:20px;}
+  .limited-text br{display:none;}
+  .limited-reasons{grid-template-columns:1fr;margin-bottom:20px;}
+  .limited-reason{padding:14px 14px;font-size:12px;border-right:none;}
+  .limited-note{font-size:10px;line-height:1.7;padding-top:16px;}
+
+  /* PRICING */
+  .price-card{margin-top:36px;}
+  .price-doc-head{padding:12px 22px;font-size:9px;}
+  .price-body-top{padding:32px 22px 28px;}
+  .price-plan{font-size:14px;margin-bottom:14px;}
+  .price-currency{font-size:22px;}
+  .price-number{font-size:88px;}
+  .price-unit{font-size:14px;}
+  .price-body{padding:32px 22px;}
+  .price-body h4{font-size:10px;margin-bottom:20px;letter-spacing:0.25em;}
+  .price-features li{font-size:13px;padding:12px 14px;}
+  .price-footer{padding:28px 22px;}
+  .price-footer-text{font-size:14px;margin-bottom:20px;line-height:1.7;}
+  .price-footer .btn{width:100%;justify-content:center;}
+
+  /* FLOW */
+  .flow-steps{margin-top:36px;}
+  .flow-step{padding:22px 18px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;text-align:left;}
+  .flow-num{display:none;}
+  .flow-bignum{font-size:42px;margin-bottom:0;}
+  .flow-name{font-size:14px;}
+  .flow-name br{display:none;}
+
+  /* FAQ */
+  .faq-list{margin-top:36px;}
+  .faq-question{padding:18px 20px;font-size:14px;gap:12px;line-height:1.55;}
+  .faq-q-mark,.faq-a-mark{font-size:12px;margin-right:8px;}
+  .faq-toggle{width:24px;height:24px;font-size:15px;}
+  .faq-answer-inner{padding:0 20px 20px;font-size:13px;line-height:1.9;}
+
+  /* FINAL CTA */
+  .final-cta{padding:80px 0;}
+  .final-cta::after{inset:20px;}
+  .final-cta-label{font-size:10px;margin-bottom:24px;letter-spacing:0.3em;}
+  .final-cta-label::before,.final-cta-label::after{width:20px;}
+  .final-cta h2{font-size:28px;line-height:1.4;margin-bottom:22px;}
+  .final-cta-text{font-size:14px;line-height:1.9;margin-bottom:36px;}
+  .final-cta-text br{display:none;}
+  .final-cta-buttons{flex-direction:column;align-items:stretch;gap:12px;}
+  .final-cta-buttons .btn{width:100%;justify-content:center;}
+
+  /* FOOTER */
+  .footer{padding:36px 0 28px;}
+  .footer-inner{flex-direction:column;align-items:flex-start;}
+  .footer-meta{text-align:left;}
+}
+
+@media(max-width:380px){
+  .hero h1{font-size:30px;}
+  .section-title{font-size:23px;}
+  .services-grid{grid-template-columns:1fr;}
+  .recsite-list{grid-template-columns:1fr;}
+  .compare-conclusion-text{font-size:20px;}
+  .price-number{font-size:76px;}
+  .limited-counter-num{font-size:84px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR (HEADER + LIMITED BAR) -->
+<div class="site-top-bar">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">建</span>
+        <div>
+          <span>建設採用部</span>
+          <span class="logo-meta">CONSTRUCTION-HR / EST.</span>
+        </div>
+      </div>
+      <a href="#contact" class="header-cta">無料相談する →</a>
+    </div>
+  </header>
+
+  <!-- LIMITED BAR -->
+  <div class="limited-bar">
+    <div class="limited-bar-inner">
+      <svg class="limited-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 9v4M12 17h.01"/>
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      </svg>
+      <span class="limited-bar-pc"><strong>NOTICE.</strong>&nbsp;毎月10社限定／枠が埋まり次第、<strong>受付終了</strong></span>
+      <span class="limited-bar-sp"><strong>毎月10社限定</strong>／枠次第終了</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bracket hero-bracket-1"><span class="br-h"></span><span class="br-v"></span></div>
+  <div class="hero-bracket hero-bracket-2"><span class="br-h"></span><span class="br-v"></span></div>
+  <div class="hero-bracket hero-bracket-3"><span class="br-h"></span><span class="br-v"></span></div>
+  <div class="hero-bracket hero-bracket-4"><span class="br-h"></span><span class="br-v"></span></div>
+
+  <!-- Laser scan overlay -->
+  <div class="hero-scan"></div>
+
+  <div class="hero-meta-tl">
+    DWG.NO ─ HR-001<br>
+    SCALE ─ 1:1<br>
+    DATE&nbsp;&nbsp; ─ 2026
+  </div>
+  <div class="hero-meta-tr">
+    BLUEPRINT / 採用設計図<br>
+    SHEET&nbsp;&nbsp;01 / 13<br>
+    REV.&nbsp;&nbsp;&nbsp;&nbsp;A
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">CONSTRUCTION-HR&nbsp;/&nbsp;BLUEPRINT</div>
+    <h1>
+      建設会社の<span class="highlight">採用部</span>を、<br>
+      月額<span class="price">15万円</span>で。
+    </h1>
+    <p class="hero-sub">
+      求人作成・応募獲得・応募者対応・面談設定まで一気通貫。<br>
+      採用担当者を雇わずに、採用活動をまるごと任せられます。
+    </p>
+    <div class="hero-badges">
+      <div class="hero-badge"><strong>建設業界専門</strong></div>
+      <div class="hero-badge">月額 <strong>¥150,000</strong></div>
+      <div class="hero-badge">採用サイト <strong>1P 無料</strong></div>
+      <div class="hero-badge">応募0件 <strong>全額返金保証</strong></div>
+      <div class="hero-badge"><strong>毎月10社限定</strong>／締切次第終了</div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">無料相談する<span class="btn-arrow">→</span></a>
+      <a href="#contact" class="btn btn-secondary">採用状況を相談する<span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section problem">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-001</span>
+        <span>CHALLENGE / 採用課題</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;02 ─ CURRENT CONDITION</span>
+        採用に、こんな<span class="accent">お悩み</span>ありませんか？
+      </h2>
+      <p class="section-lead">建設業界は深刻な人手不足。それでも、採用活動を後回しにせざるを得ない経営者の方が多いのが実情です。以下のチェック項目に1つでも当てはまる場合、建設採用部にご相談ください。</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-item reveal"><span class="problem-num">CK-01</span><div class="problem-check">!</div><div class="problem-text">Indeedに掲載しても応募が来ない</div></div>
+      <div class="problem-item reveal"><span class="problem-num">CK-02</span><div class="problem-check">!</div><div class="problem-text">若手からの応募が少ない</div></div>
+      <div class="problem-item reveal"><span class="problem-num">CK-03</span><div class="problem-check">!</div><div class="problem-text">応募が来ても面談設定まで進まない</div></div>
+      <div class="problem-item reveal"><span class="problem-num">CK-04</span><div class="problem-check">!</div><div class="problem-text">社長や現場責任者が応募対応に追われている</div></div>
+      <div class="problem-item reveal"><span class="problem-num">CK-05</span><div class="problem-check">!</div><div class="problem-text">採用担当者を雇う余裕がない</div></div>
+      <div class="problem-item reveal"><span class="problem-num">CK-06</span><div class="problem-check">!</div><div class="problem-text">求人原稿で会社の魅力を伝えきれていない</div></div>
+      <div class="problem-item reveal"><span class="problem-num">CK-07</span><div class="problem-check">!</div><div class="problem-text">採用会社に高額な費用を払っても成果が出なかった</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section solution">
+  <div class="container solution-content">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-002</span>
+        <span>SOLUTION / 解決策</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;03 ─ PROPOSAL</span>
+        建設採用部が、<br>御社の<span class="accent">外部採用チーム</span>になります。
+      </h2>
+      <p class="section-lead">
+        建設採用部は、建設業界に特化した採用支援サービスです。求人作成から応募獲得、応募者対応、追客、面談設定までを一気通貫で対応。採用担当者を置かなくても、採用活動を継続的に回せる仕組みをつくります。
+      </p>
+      <div class="solution-quote">
+        “採用代行”ではなく、<strong>御社の「外部採用部」</strong>として、毎月の応募獲得から面談設定まで責任を持って運用します。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section compare">
+  <div class="container compare-content">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-003</span>
+        <span>COST COMPARISON / コスト比較</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;04 ─ COST ANALYSIS</span>
+        採用担当者を雇うより、<br><span class="accent">圧倒的に低コスト</span>。
+      </h2>
+    </div>
+
+    <div class="compare-table">
+      <div class="compare-card compare-card-bad reveal">
+        <div class="compare-card-tag">PLAN A / 従来</div>
+        <div class="compare-card-title">採用担当者を<br>自社で雇用する場合</div>
+        <ul class="compare-list">
+          <li><span class="label">HR_COST</span><span class="value value-bad">月25〜30万円</span></li>
+          <li><span class="label">MGMT_COST</span><span class="value value-bad">発生</span></li>
+          <li><span class="label">TRAINING</span><span class="value value-bad">発生</span></li>
+          <li><span class="label">RESIGN_RISK</span><span class="value value-bad">あり</span></li>
+          <li><span class="label">REC_SITE</span><span class="value value-bad">別途費用</span></li>
+          <li><span class="label">INDUSTRY_KNOW</span><span class="value value-bad">採用後に教育</span></li>
+        </ul>
+      </div>
+
+      <div class="compare-card compare-card-good reveal">
+        <div class="compare-card-tag">PLAN B / 建設採用部</div>
+        <div class="compare-card-title">外部の採用部として<br>まるごと任せる場合</div>
+        <ul class="compare-list">
+          <li><span class="label">HR_COST</span><span class="value value-good">月¥150,000</span></li>
+          <li><span class="label">JOB_AD</span><span class="value value-good">込み</span></li>
+          <li><span class="label">APP_HANDLE</span><span class="value value-good">込み</span></li>
+          <li><span class="label">INTERVIEW</span><span class="value value-good">込み</span></li>
+          <li><span class="label">REC_SITE</span><span class="value value-good">1P 無料</span></li>
+          <li><span class="label">INDUSTRY_KNOW</span><span class="value value-good">専門スタッフ</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="compare-conclusion reveal">
+      <span class="compare-conclusion-label">─ CONCLUSION ─</span>
+      <div class="compare-conclusion-text">
+        月<span class="big">30万円</span>級の採用機能を、<br>
+        月額<span class="big">15万円</span>で。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNLIMITED / 採用し放題 -->
+<section class="section unlimited">
+  <div class="container unlimited-content">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-004</span>
+        <span>UNLIMITED HIRING / 採用人数無制限</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;05 ─ NO CAP POLICY</span>
+        何人採用しても、<span class="accent">追加料金0円</span>。<br>建設採用部は、<span class="accent">採用し放題</span>。
+      </h2>
+      <p class="section-lead">
+        紹介会社を利用すると、採用1名ごとに年収の20〜30%が紹介料として発生します。一方、建設採用部は月額固定。何人採用しても費用は変わりません。
+      </p>
+    </div>
+
+    <div class="unlimited-vs reveal">
+      <!-- BAD SIDE -->
+      <div class="unlimited-side unlimited-side-bad">
+        <div class="unlimited-tag">PLAN A / 紹介会社</div>
+        <div class="unlimited-side-name">人材紹介会社を<br>利用する場合</div>
+        <div class="unlimited-cost">PER 1 HIRE / 採用1名あたり</div>
+        <div class="unlimited-amount-big">20〜30%</div>
+        <div class="unlimited-amount-sub">年収の20〜30%が紹介料として発生<br>採用人数が増えるほどコストも増加</div>
+        <div class="unlimited-calc">
+          <div class="unlimited-calc-label">EXAMPLE / 試算例</div>
+          <div class="unlimited-calc-row"><span>年収400万円 × 1名</span><span class="num">¥800,000〜</span></div>
+          <div class="unlimited-calc-row"><span>年収400万円 × 3名</span><span class="num">¥2,400,000〜</span></div>
+          <div class="unlimited-calc-row"><span>年収400万円 × 5名</span><span class="num">¥4,000,000〜</span></div>
+          <div class="unlimited-calc-total">
+            <span class="unlimited-calc-total-label">5名採用 / 年</span>
+            <span class="unlimited-calc-total-amt">¥4,000,000+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="unlimited-vs-divider">
+        <div class="unlimited-vs-mark">VS</div>
+      </div>
+
+      <!-- GOOD SIDE -->
+      <div class="unlimited-side unlimited-side-good">
+        <div class="unlimited-tag">PLAN B / 建設採用部</div>
+        <div class="unlimited-side-name">建設採用部を<br>利用する場合</div>
+        <div class="unlimited-cost">PER 1 HIRE / 採用1名あたり</div>
+        <div class="unlimited-amount-big">¥0</div>
+        <div class="unlimited-amount-sub">採用人数が何名でも追加料金なし<br>月額15万円のみで採用し放題</div>
+        <div class="unlimited-calc">
+          <div class="unlimited-calc-label">EXAMPLE / 試算例</div>
+          <div class="unlimited-calc-row"><span>月額固定 × 12ヶ月</span><span class="num">¥1,800,000</span></div>
+          <div class="unlimited-calc-row"><span>1名採用</span><span class="num">追加 ¥0</span></div>
+          <div class="unlimited-calc-row"><span>5名採用</span><span class="num">追加 ¥0</span></div>
+          <div class="unlimited-calc-total">
+            <span class="unlimited-calc-total-label">5名採用 / 年</span>
+            <span class="unlimited-calc-total-amt">¥1,800,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unlimited-banner reveal">
+      <span class="unlimited-banner-c1"></span>
+      <span class="unlimited-banner-c2"></span>
+      <span class="unlimited-banner-c3"></span>
+      <span class="unlimited-banner-c4"></span>
+      <div class="unlimited-banner-content">
+        <div class="unlimited-banner-label">─ NO ADDITIONAL FEE ─</div>
+        <h3 class="unlimited-banner-title">
+          何人採用しても、<br>
+          月額<span class="huge">15</span>万円のみ。<span class="huge">採用し放題</span>。
+        </h3>
+        <p class="unlimited-banner-sub">紹介会社なら数百万円かかる採用コストが、建設採用部なら月額固定。複数名の同時採用にも、年間を通じた継続採用にも、追加料金は一切発生しません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-005</span>
+        <span>SERVICES / 対応業務</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;06 ─ SCOPE OF WORK</span>
+        募集から面談設定まで、<br><span class="accent">まるごと対応</span>。
+      </h2>
+      <p class="section-lead">採用活動に必要な業務を、すべて建設採用部が引き受けます。社長や現場責任者の負担を最小限に。</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">SV-01</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        <div class="service-name">求人原稿作成</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-02</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <div class="service-name">Indeed運用</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-03</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="service-name">母集団形成</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-04</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="service-name">応募者対応</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-05</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <div class="service-name">追客対応</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-06</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="service-name">面談設定</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-07</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <div class="service-name">採用導線改善</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">SV-08</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <div class="service-name">1ページ採用サイト</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATION -->
+<section class="section diff">
+  <div class="container diff-content">
+    <div class="diff-layout">
+      <div class="reveal">
+        <div class="section-coord">
+          <span class="section-coord-tag">L-006</span>
+          <span>OUR STRENGTH / 強み</span>
+        </div>
+        <h2 class="section-title">
+          <span class="section-title-num">SECTION&nbsp;07 ─ DIFFERENTIATION</span>
+          建設業界を知っているから、<br><span class="accent">伝わる求人</span>が作れる。
+        </h2>
+        <p class="section-lead">
+          一般的な採用会社と違い、弊社には建設関連の事業部があります。そのため、現場で求められる人材像、職人の働き方、若手が不安に感じるポイント、会社ごとの強みを理解したうえで求人原稿を制作できます。
+        </p>
+        <div class="diff-points">
+          <div class="diff-point"><div class="diff-point-num">01</div><div class="diff-point-text">現場目線で求人を設計</div></div>
+          <div class="diff-point"><div class="diff-point-num">02</div><div class="diff-point-text">若手に刺さる言葉で魅力を表現</div></div>
+          <div class="diff-point"><div class="diff-point-num">03</div><div class="diff-point-text">給与や条件だけでなく、将来性・人間関係・成長環境を訴求</div></div>
+          <div class="diff-point"><div class="diff-point-num">04</div><div class="diff-point-text">建設会社ごとの強みを採用コンテンツ化</div></div>
+        </div>
+      </div>
+
+      <div class="diff-visual reveal">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(77,182,232,0.15)" stroke-width="0.5"/>
+            </pattern>
+            <pattern id="bp-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+              <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(77,182,232,0.3)" stroke-width="0.8"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="400" fill="#061a30"/>
+          <rect width="400" height="400" fill="url(#bp-grid)"/>
+          <rect width="400" height="400" fill="url(#bp-grid-major)"/>
+
+          <!-- Drawing frame -->
+          <rect x="20" y="20" width="360" height="360" fill="none" stroke="rgba(77,182,232,0.4)" stroke-width="0.8"/>
+          <rect x="30" y="30" width="340" height="340" fill="none" stroke="rgba(77,182,232,0.25)" stroke-width="0.5"/>
+
+          <!-- Hard hat schematic center -->
+          <g transform="translate(200,210)">
+            <!-- Dimension lines -->
+            <line x1="-110" y1="0" x2="-90" y2="0" stroke="#4db6e8" stroke-width="0.6"/>
+            <line x1="90" y1="0" x2="110" y2="0" stroke="#4db6e8" stroke-width="0.6"/>
+            <line x1="-100" y1="-5" x2="-100" y2="5" stroke="#4db6e8" stroke-width="0.6"/>
+            <line x1="100" y1="-5" x2="100" y2="5" stroke="#4db6e8" stroke-width="0.6"/>
+            <text x="0" y="3" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle" letter-spacing="1">CONSTRUCTION</text>
+
+            <!-- Hard hat -->
+            <ellipse cx="0" cy="20" rx="85" ry="14" fill="none" stroke="#e87642" stroke-width="2"/>
+            <path d="M -68,20 Q -68,-55 0,-60 Q 68,-55 68,20 Z" fill="none" stroke="#e87642" stroke-width="2.5"/>
+            <path d="M -48,20 Q -48,-35 0,-40 Q 48,-35 48,20 Z" fill="none" stroke="#e87642" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <rect x="-10" y="-60" width="20" height="10" fill="none" stroke="#f5b800" stroke-width="1.5"/>
+
+            <!-- Center cross -->
+            <line x1="-4" y1="-25" x2="4" y2="-25" stroke="#7dd3fc" stroke-width="0.6"/>
+            <line x1="0" y1="-29" x2="0" y2="-21" stroke="#7dd3fc" stroke-width="0.6"/>
+          </g>
+
+          <!-- Coordinate labels corners -->
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7dd3fc" letter-spacing="1">
+            <text x="35" y="46">A1</text>
+            <text x="358" y="46" text-anchor="end">B1</text>
+            <text x="35" y="370">A4</text>
+            <text x="358" y="370" text-anchor="end">B4</text>
+          </g>
+
+          <!-- Title block bottom right -->
+          <g transform="translate(220,330)">
+            <rect x="0" y="0" width="160" height="40" fill="none" stroke="rgba(77,182,232,0.6)" stroke-width="0.8"/>
+            <line x1="0" y1="14" x2="160" y2="14" stroke="rgba(77,182,232,0.4)" stroke-width="0.5"/>
+            <line x1="60" y1="0" x2="60" y2="40" stroke="rgba(77,182,232,0.4)" stroke-width="0.5"/>
+            <text x="6" y="11" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.5">TITLE</text>
+            <text x="66" y="11" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.5">DWG.NO</text>
+            <text x="6" y="28" fill="#f4ecd8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">HARD HAT</text>
+            <text x="66" y="28" fill="#f4ecd8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SP-001</text>
+            <text x="6" y="37" fill="rgba(125,211,252,0.7)" font-family="JetBrains Mono, monospace" font-size="6">SCALE 1:1</text>
+            <text x="66" y="37" fill="rgba(125,211,252,0.7)" font-family="JetBrains Mono, monospace" font-size="6">REV. A</text>
+          </g>
+
+          <!-- Top label -->
+          <text x="30" y="58" fill="#e87642" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">CONSTRUCTION-HR</text>
+          <text x="30" y="72" fill="rgba(244,236,216,0.5)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.5">INDUSTRY SPECIALIST</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="section reasons">
+  <div class="reasons-bignum">WHY</div>
+  <div class="container reasons-content">
+    <div class="reveal" style="text-align:left;">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-007</span>
+        <span>REASONS WHY IT WORKS / 実績がでる理由</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;08 ─ METHODOLOGY</span>
+        建設採用部で<span class="accent">実績がでる</span>理由
+      </h2>
+      <p class="section-lead">5つの徹底した運営ポイントで、募集から応募対応で勝てる仕組みをつくります。</p>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="reason-card featured reveal">
+        <div class="reason-num"><span class="reason-num-prefix">REASON</span>01</div>
+        <div class="reason-divider"></div>
+        <h3 class="reason-title">採用のプロが<br>ペルソナ／ターゲティングを設定</h3>
+        <p class="reason-text">建設業界の人材像を熟知した採用のプロが、求める人物像と狙うべき応募者層を明確に設計。狙いがブレない採用活動を実現します。</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-num"><span class="reason-num-prefix">REASON</span>02</div>
+        <div class="reason-divider"></div>
+        <h3 class="reason-title">マーケティング観点で<br>市場調査から募集条件を改善</h3>
+        <p class="reason-text">同エリア・同職種の競合求人を徹底調査。給与・休日・待遇など、応募が集まる募集条件へ戦略的に改善します。</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-num"><span class="reason-num-prefix">REASON</span>03</div>
+        <div class="reason-divider"></div>
+        <h3 class="reason-title">タイトル・キャッチコピー・<br>本文を最適化</h3>
+        <p class="reason-text">クリック率と応募率を最大化するため、求人タイトルからキャッチコピー、本文構成まで、訴求点を一つひとつ磨き上げます。</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-num"><span class="reason-num-prefix">REASON</span>04</div>
+        <div class="reason-divider"></div>
+        <h3 class="reason-title">1募集あたり5記事×エリアで<br>母集団形成を徹底</h3>
+        <p class="reason-text">1つの募集に対し、訴求軸を変えた5記事をエリアごとに展開。露出量と接触機会を最大化し、母集団形成を徹底します。</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-num"><span class="reason-num-prefix">REASON</span>05</div>
+        <div class="reason-divider"></div>
+        <h3 class="reason-title">応募から面談設定まで<br>即対応</h3>
+        <p class="reason-text">応募の鮮度が命。応募者からの連絡には即時対応し、面談設定までスピード感を持って進めることで、機会損失を防ぎます。</p>
+      </div>
+    </div>
+
+    <div class="reasons-conclusion reveal">
+      <div class="reasons-conclusion-content">
+        <div class="reasons-conclusion-label">─ CONCLUSION ─</div>
+        <p class="reasons-conclusion-text">
+          この<span class="accent">5つのポイント</span>を弊社で徹底運営することで、<br>
+          募集から応募対応で<span class="big">勝てる運営</span>を実施可能。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUITMENT SITE -->
+<section class="section recsite">
+  <div class="container recsite-content">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-008</span>
+        <span>BONUS / 採用サイト無料提供</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;09 ─ FREE OPTION</span>
+        採用力を高める<br>1ページ採用サイトを<span class="accent">無料提供</span>。
+      </h2>
+    </div>
+
+    <div class="recsite-banner reveal">
+      <div class="recsite-tag-wrap">
+        <div class="recsite-tag-label">FREE / 0 YEN</div>
+        <div class="recsite-tag">+1<br>PAGE</div>
+      </div>
+      <div>
+        <h3 class="recsite-banner-title">求人媒体だけでは伝えきれない<br>会社の魅力を、1ページに凝縮。</h3>
+        <p class="recsite-banner-text">求職者が応募前に会社の雰囲気・働く人・仕事内容・将来性を理解できるため、応募率と面談率の向上につながります。</p>
+      </div>
+    </div>
+
+    <div class="recsite-list">
+      <div class="recsite-list-item reveal">会社紹介</div>
+      <div class="recsite-list-item reveal">仕事内容</div>
+      <div class="recsite-list-item reveal">代表メッセージ</div>
+      <div class="recsite-list-item reveal">先輩社員紹介</div>
+      <div class="recsite-list-item reveal">1日の流れ</div>
+      <div class="recsite-list-item reveal">募集要項</div>
+      <div class="recsite-list-item reveal">応募フォーム導線</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section cases">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-009</span>
+        <span>CASE STUDIES / 導入事例</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;10 ─ INSPECTION REPORT</span>
+        導入企業の<span class="accent">採用成功事例</span>
+      </h2>
+      <p class="section-lead">建設業界の様々な業種で、応募数と採用決定数の改善を実現しています。</p>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <div class="case-head">
+          <div class="case-num">CASE 01</div>
+          <div class="case-status">COMPLETED</div>
+        </div>
+        <div class="case-body">
+          <div class="case-name">外壁工事会社</div>
+          <div class="case-row"><div class="case-row-label">BEFORE</div><div class="case-row-text">Indeed掲載しても応募0〜1件</div></div>
+          <div class="case-row"><div class="case-row-label">AFTER</div><div class="case-row-text">初月応募14件</div></div>
+          <div class="case-result"><div class="case-result-label">RESULT</div><div class="case-result-text">初月から採用決定</div></div>
+          <p class="case-voice">やる気のある若手を採用でき、将来のリーダー候補として期待しています。</p>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-head">
+          <div class="case-num">CASE 02</div>
+          <div class="case-status">COMPLETED</div>
+        </div>
+        <div class="case-body">
+          <div class="case-name">解体工事会社</div>
+          <div class="case-row"><div class="case-row-label">BEFORE</div><div class="case-row-text">応募対応が遅れ、面談につながらなかった</div></div>
+          <div class="case-row"><div class="case-row-label">AFTER</div><div class="case-row-text">初月応募18件、面談設定10件</div></div>
+          <div class="case-result"><div class="case-result-label">RESULT</div><div class="case-result-text">未経験若手1名採用</div></div>
+          <p class="case-voice">応募対応まで任せられるので、現場に集中できました。</p>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-head">
+          <div class="case-num">CASE 03</div>
+          <div class="case-status">COMPLETED</div>
+        </div>
+        <div class="case-body">
+          <div class="case-name">電気工事会社</div>
+          <div class="case-row"><div class="case-row-label">BEFORE</div><div class="case-row-text">求人原稿で会社の魅力が伝わっていなかった</div></div>
+          <div class="case-row"><div class="case-row-label">AFTER</div><div class="case-row-text">初月応募31件</div></div>
+          <div class="case-result"><div class="case-result-label">RESULT</div><div class="case-result-text">20代未経験者2名採用</div></div>
+          <p class="case-voice">若手に響く見せ方に変えただけで、応募数が大きく変わりました。</p>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-head">
+          <div class="case-num">CASE 04</div>
+          <div class="case-status">COMPLETED</div>
+        </div>
+        <div class="case-body">
+          <div class="case-name">設備工事会社</div>
+          <div class="case-row"><div class="case-row-label">BEFORE</div><div class="case-row-text">40代以上の応募が中心で、若手採用に苦戦</div></div>
+          <div class="case-row"><div class="case-row-label">AFTER</div><div class="case-row-text">20代応募が増加</div></div>
+          <div class="case-result"><div class="case-result-label">RESULT</div><div class="case-result-text">将来の幹部候補を採用</div></div>
+          <p class="case-voice">会社の将来性や教育体制を言語化してもらえたのが良かったです。</p>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-head">
+          <div class="case-num">CASE 05</div>
+          <div class="case-status">COMPLETED</div>
+        </div>
+        <div class="case-body">
+          <div class="case-name">塗装会社</div>
+          <div class="case-row"><div class="case-row-label">BEFORE</div><div class="case-row-text">社長が夜間に応募対応していた</div></div>
+          <div class="case-row"><div class="case-row-label">AFTER</div><div class="case-row-text">応募対応と面談設定を代行</div></div>
+          <div class="case-result"><div class="case-result-label">RESULT</div><div class="case-result-text">初月応募27件、採用1名</div></div>
+          <p class="case-voice">月15万円でここまで対応してくれるなら、かなり費用対効果が高いです。</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="cases-note">※ NOTE: 実績には地域・職種・条件により差があります。</p>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section guarantee">
+  <div class="container guarantee-content">
+    <div class="guarantee-card reveal">
+      <div class="guarantee-stamp">
+        <span class="guarantee-stamp-top">GUARANTEE</span>
+        <div class="guarantee-stamp-big">100%</div>
+        <div class="guarantee-stamp-text">全額返金保証</div>
+        <span class="guarantee-stamp-bottom">REFUND</span>
+      </div>
+      <div>
+        <div class="section-coord">
+          <span class="section-coord-tag">L-010</span>
+          <span>GUARANTEE / 返金保証</span>
+        </div>
+        <h2 class="guarantee-title">応募0件なら、<br><span class="accent">全額返金保証</span>。</h2>
+        <p class="guarantee-text">サービス開始から1ヶ月間で応募が1件も来なかった場合、月額費用を全額返金いたします。成果にこだわる建設採用部だからこそ、安心してご相談いただけます。</p>
+        <p class="guarantee-note">※ 返金には当社指定条件があります。<br>※ 求人掲載に必要な情報提供・確認が完了している場合に限ります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITED -->
+<section class="section limited">
+  <div class="container limited-content">
+    <div class="limited-card reveal">
+      <span class="corner-tl"></span><span class="corner-tr"></span>
+      <span class="limited-card-bl"></span><span class="limited-card-br"></span>
+      <div class="limited-card-tag">LIMITED OFFER</div>
+      <div class="limited-layout">
+        <div class="limited-counter">
+          <div class="limited-counter-label">MONTHLY CAPACITY</div>
+          <div class="limited-counter-num">
+            <span>3</span><span class="slash">/</span><span class="total">10</span>
+          </div>
+          <div class="limited-counter-unit">残り受付枠</div>
+          <div class="limited-progress"><div class="limited-progress-bar"></div></div>
+        </div>
+
+        <div class="limited-content-text">
+          <div class="section-coord">
+            <span class="section-coord-tag">L-011</span>
+            <span>RECEPTION LIMIT / 受付枠について</span>
+          </div>
+          <h2 class="limited-title">
+            枠数<span class="accent">締め切り次第</span>、<br>受付を終了します。
+          </h2>
+          <p class="limited-text">
+            建設採用部は、1社1社の採用成果に責任を持って運用するため、毎月の新規受付社数を <strong>10社まで</strong> に制限しています。枠が埋まり次第、その月の受付は終了となります。
+          </p>
+          <div class="limited-reasons">
+            <div class="limited-reason"><strong>REASON 01</strong>担当者1名あたりの運用社数を厳格に管理</div>
+            <div class="limited-reason"><strong>REASON 02</strong>求人原稿の品質を妥協しないため</div>
+            <div class="limited-reason"><strong>REASON 03</strong>応募対応・面談設定を即時化するため</div>
+          </div>
+          <p class="limited-note">※ 受付枠は先着順となります。締切後は翌月以降のご案内となる場合があります。<br>※ 残り枠数は告知タイミングにより前後する場合があります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing">
+  <div class="container pricing-content">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-012</span>
+        <span>PRICING / 料金</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;13 ─ COST ESTIMATE</span>
+        料金はシンプル。<br>月額<span class="accent">15万円</span>のみ。
+      </h2>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-doc-head">
+        <span class="pdh-title">QUOTE / 見積書</span>
+        <span class="pdh-date">DOC.NO QT-001</span>
+      </div>
+      <div class="price-body-top">
+        <div class="price-plan">STANDARD PLAN ／ 標準プラン</div>
+        <div class="price-amount">
+          <span class="price-currency">¥</span>
+          <span class="price-number">150,000</span>
+          <span class="price-unit">/ 月</span>
+        </div>
+        <div class="price-tax">TAX EXCLUDED ─ 税別</div>
+      </div>
+      <div class="price-body">
+        <h4>SCOPE OF INCLUSION ／ 含まれる内容</h4>
+        <ul class="price-features">
+          <li>求人作成</li>
+          <li>Indeed運用支援</li>
+          <li>母集団形成</li>
+          <li>応募者対応</li>
+          <li>追客対応</li>
+          <li>面談設定</li>
+          <li>月次改善提案</li>
+          <li>採用サイト1P制作</li>
+        </ul>
+      </div>
+      <div class="price-footer">
+        <p class="price-footer-text">採用担当者を雇う前に、<br>まずは月額15万円の外部採用部を。</p>
+        <a href="#contact" class="btn btn-primary">無料相談する<span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section flow">
+  <div class="container flow-content">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-013</span>
+        <span>FLOW / 導入の流れ</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;14 ─ PROCESS</span>
+        最短ですぐに<br><span class="accent">採用活動を開始</span>できます。
+      </h2>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step reveal"><div class="flow-num">STEP 01</div><div class="flow-bignum">01</div><div class="flow-name">無料相談</div></div>
+      <div class="flow-step reveal"><div class="flow-num">STEP 02</div><div class="flow-bignum">02</div><div class="flow-name">採用課題の<br>ヒアリング</div></div>
+      <div class="flow-step reveal"><div class="flow-num">STEP 03</div><div class="flow-bignum">03</div><div class="flow-name">求人原稿・<br>採用サイト制作</div></div>
+      <div class="flow-step reveal"><div class="flow-num">STEP 04</div><div class="flow-bignum">04</div><div class="flow-name">掲載開始・<br>応募対応</div></div>
+      <div class="flow-step reveal"><div class="flow-num">STEP 05</div><div class="flow-bignum">05</div><div class="flow-name">面談設定・<br>改善運用</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-coord">
+        <span class="section-coord-tag">L-014</span>
+        <span>FAQ / よくあるご質問</span>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-num">SECTION&nbsp;15 ─ FREQUENTLY ASKED</span>
+        よくある<span class="accent">ご質問</span>
+      </h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question"><span><span class="faq-q-mark">Q.01</span>本当に月額15万円だけですか？</span><span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><span class="faq-a-mark">A.</span><span>基本プランは月額15万円です。必要に応じて広告費などは別途相談となります。</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span><span class="faq-q-mark">Q.02</span>採用サイトは本当に無料ですか？</span><span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><span class="faq-a-mark">A.</span><span>はい。採用力向上のため、1ページ採用サイトを無料で制作します。</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span><span class="faq-q-mark">Q.03</span>建設業界以外も対応していますか？</span><span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><span class="faq-a-mark">A.</span><span>建設採用部は建設業界に特化しています。</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span><span class="faq-q-mark">Q.04</span>応募者対応もお願いできますか？</span><span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><span class="faq-a-mark">A.</span><span>はい。応募者対応から追客、面談設定まで対応します。</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span><span class="faq-q-mark">Q.05</span>応募が来なかった場合はどうなりますか？</span><span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><span class="faq-a-mark">A.</span><span>1ヶ月で応募0件の場合、当社指定条件に基づき全額返金いたします。</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="container final-cta-content">
+    <div class="reveal">
+      <div class="final-cta-label">FINAL DOCUMENT / 最終案内</div>
+      <h2>人手不足を、<br><span class="accent">採用の仕組み</span>で解決する。</h2>
+      <p class="final-cta-text">
+        採用担当者を雇わなくても、採用活動は強化できます。建設業界専門の外部採用部として、御社の人材獲得を支援します。
+      </p>
+      <div class="final-cta-buttons">
+        <a href="#" class="btn btn-primary">無料相談する<span class="btn-arrow">→</span></a>
+        <a href="#" class="btn btn-secondary">求人状況を診断する<span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">建設採用部</div>
+      <div class="footer-tag">CONSTRUCTION-HR / BLUEPRINT</div>
+    </div>
+    <div class="footer-meta">
+      建設業界専門の採用支援サービス<br>
+      © 建設採用部 All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="mobile-cta">
+  <div class="mobile-cta-inner">
+    <div class="mobile-cta-note">▼ 枠数限定／締め切り次第終了 ▼</div>
+    <a href="#contact" class="mobile-cta-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      無料相談する
+    </a>
+  </div>
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.problem-grid, .services-grid, .cases-grid, .recsite-list, .flow-steps, .reasons-grid').forEach(group=>{
+  group.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i*0.06)+'s';
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = '0px';
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+const finalCta = document.getElementById('contact');
+const mobileCta = document.querySelector('.mobile-cta');
+if(finalCta && mobileCta){
+  const ctaObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        mobileCta.style.opacity = '0';
+        mobileCta.style.pointerEvents = 'none';
+        mobileCta.style.transform = 'translateY(100%)';
+      } else {
+        mobileCta.style.opacity = '1';
+        mobileCta.style.pointerEvents = 'auto';
+        mobileCta.style.transform = 'translateY(0)';
+      }
+    });
+  },{threshold:0.2});
+  ctaObserver.observe(finalCta);
+  mobileCta.style.transition = 'opacity 0.3s, transform 0.3s';
+}
+</script>
+
+</body>
+</html>
